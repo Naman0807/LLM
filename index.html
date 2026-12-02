@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Exam Prep — AIML4002 Answer Bank</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --muted:#5b6670;
+    --line:#e3e7ec; --accent:#3257d6; --accent-soft:#eaf0ff;
+    --trick:#8a5a00; --trick-bg:#fff6e5; --diag:#0b6b5e; --diag-bg:#e7f6f3;
+    --q:#223; --scn:#5b6670;
+  }
+  /* dark palette: follows OS unless the user forces light; manual toggle wins */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+      --bg:#0f1216; --card:#171b21; --ink:#e7ecf2; --muted:#9aa6b2;
+      --line:#262c34; --accent:#7f9cff; --accent-soft:#1a2540;
+      --trick:#f2c877; --trick-bg:#2a2112; --diag:#6fd8c7; --diag-bg:#10231f;
+      --q:#dfe6ee; --scn:#9aa6b2;
+  } }
+  :root[data-theme="dark"]{
+      --bg:#0f1216; --card:#171b21; --ink:#e7ecf2; --muted:#9aa6b2;
+      --line:#262c34; --accent:#7f9cff; --accent-soft:#1a2540;
+      --trick:#f2c877; --trick-bg:#2a2112; --diag:#6fd8c7; --diag-bg:#10231f;
+      --q:#dfe6ee; --scn:#9aa6b2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:10;background:var(--card);
+    border-bottom:1px solid var(--line);padding:14px 20px}
+  h1{font-size:18px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:13px}
+  .wrap{max-width:900px;margin:0 auto;padding:20px}
+  #q{width:100%;padding:10px 12px;font-size:15px;margin-top:10px;
+    border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+  .unit{font-size:15px;font-weight:700;color:var(--accent);
+    margin:26px 0 6px;letter-spacing:.3px}
+  details.topic{background:var(--card);border:1px solid var(--line);
+    border-radius:10px;margin:10px 0;overflow:hidden}
+  details.topic>summary{cursor:pointer;padding:12px 14px;font-weight:600;
+    list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  details.topic>summary::-webkit-details-marker{display:none}
+  summary .tag{font-size:12px;color:var(--muted);font-weight:500}
+  .topic-body{padding:0 14px 14px}
+  .diagram{background:var(--diag-bg);border:1px dashed var(--diag);
+    border-radius:8px;padding:10px;margin:10px 0}
+  .diagram .cap{font-size:12px;color:var(--diag);font-weight:600;margin-bottom:6px}
+  .diagram svg{max-width:100%;height:auto;display:block}
+  .card{border-top:1px solid var(--line);padding:12px 0}
+  .qid{display:inline-block;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:6px;padding:1px 8px;margin-right:6px}
+  .scn{color:var(--scn);font-size:13px;font-style:italic;margin:4px 0 6px}
+  .qtext{background:var(--accent-soft);border-left:3px solid var(--accent);
+    border-radius:8px;padding:9px 11px;margin:6px 0 8px;font-size:14.5px;color:var(--ink)}
+  .qtext b{color:var(--accent)}
+  #theme{font-size:12px;padding:6px 12px;margin-top:10px;margin-left:8px;
+    border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+  .ans{margin:6px 0}
+  .ans b{color:var(--q)}
+  .ans ul{margin:6px 0 6px 2px;padding-left:18px}
+  .ans li{margin:3px 0}
+  .trick{background:var(--trick-bg);border-left:3px solid var(--trick);
+    color:var(--trick);padding:6px 10px;border-radius:6px;margin-top:8px;font-size:14px}
+  .trick b{color:var(--trick)}
+  svg text{fill:var(--ink);font:12px system-ui}
+  svg .b{fill:var(--card);stroke:var(--diag);stroke-width:1.5}
+  svg .l{stroke:var(--diag);stroke-width:1.5;fill:none;marker-end:url(#ar)}
+  svg .ac{fill:var(--diag)}
+  mark{background:#ffe066;color:#111}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 10px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>LLM Exam Prep — AIML4002 Answer Bank</h1>
+    <div class="sub">160 questions · Units 1–5 · simple answers + 🧠 memory tricks + 📊 easy full-marks diagrams · type to search</div>
+    <input id="q" placeholder="Search questions & answers: RAG, attention, LSTM, quantization…">
+    <button id="theme" type="button">🌓 Theme: Auto</button>
+  </div>
+</header>
+<div class="wrap" id="root">
+
+<!-- ================= UNIT 1 ================= -->
+<div class="unit">UNIT 1 — Language Modeling, Tokenization, Representation, NLP Pipelines</div>
+
+<details class="topic" open>
+  <summary><span>Language Modeling Fundamentals</span><span class="tag">Q1–Q4</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 How a language model scores the next word</div>
+      <svg viewBox="0 0 560 90"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="5" y="30" width="150" height="34" rx="6"/><text x="16" y="51">"Set an alarm for ___"</text>
+      <path class="l" d="M158,47 L205,47"/>
+      <rect class="b" x="208" y="30" width="120" height="34" rx="6"/><text x="222" y="51">Language Model</text>
+      <path class="l" d="M330,47 L375,47"/>
+      <rect class="b" x="378" y="8" width="175" height="22" rx="6"/><text x="388" y="23">P("7am")=0.6 ✓</text>
+      <rect class="b" x="378" y="36" width="175" height="22" rx="6"/><text x="388" y="51">P("the")=0.05</text>
+      <rect class="b" x="378" y="64" width="175" height="22" rx="6"/><text x="388" y="79">P("banana")=0.001</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q1</span> Mobile keyboard next-word suggestion.</p>
+      <div class="scn">Predict likely next words as the user types.</div>
+      <div class="ans"><b>Answer (simple):</b>
+        <ul>
+          <li>A language model (LM) learns, from lots of text, the <b>probability of the next word given the words already typed</b>: P(next | typed so far).</li>
+          <li>For each possible word it gives a score; the keyboard shows the top few highest-scoring words.</li>
+          <li><b>Context matters:</b> "Happy" after "birthday" is likely; the same word after "very cold" is not. So the already-typed words change the probabilities.</li>
+          <li>More context → sharper, more relevant suggestions.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "LM = <b>guess-the-next-word machine</b>." Context is the hint that tilts the odds.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q2</span> Writing assistant — unnatural full sentences.</p>
+      <div class="scn">Words are common but the whole sentence sounds wrong.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>A good sentence is not just good words — it is a good <b>sequence</b>. LM scores the <b>whole chain</b>: P(w1)·P(w2|w1)·P(w3|w1,w2)… (chain rule).</li>
+          <li>Judging words independently misses word order and grammar; judging the sequence catches "sounds wrong".</li>
+          <li>The system can generate several continuations and keep the one with the <b>highest sequence probability</b> → more natural text.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Good words ≠ good sentence." Multiply the chain, keep the highest product.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q3</span> Voice assistant completes "Set an alarm for…".</p>
+      <div class="scn">Predict most likely continuation.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>LM ranks candidate continuations by P(word | "Set an alarm for"). "7 a.m." scores high, "banana" scores near zero.</li>
+          <li>Context ("alarm", "for") pushes it toward <b>times</b>, not random words.</li>
+          <li>Pick the highest-probability continuation (see diagram above).</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> Same as Q1 — <b>context narrows the guess</b> to time-words here.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q4</span> Generate natural practice sentences for learners.</p>
+      <div class="scn">Not random word salad — natural patterns.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>LM has learned which sequences are common in real English, so sampling from it gives sentences that <b>follow natural patterns</b>, not random combos.</li>
+          <li>Higher-probability sequences = more natural; the system keeps those and drops low-probability (odd) ones.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "High probability = sounds human." Generate, score, keep the natural ones.</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Statistical (N-gram) Language Models</span><span class="tag">Q5–Q8</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 N-gram = fixed sliding window of previous words</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="5" y="20" width="70" height="30" rx="5"/><text x="20" y="40">best</text>
+      <rect class="b" x="80" y="20" width="70" height="30" rx="5"/><text x="95" y="40">places</text>
+      <rect class="b" x="155" y="20" width="70" height="30" rx="5"/><text x="178" y="40">to</text>
+      <rect x="2" y="15" width="226" height="40" rx="6" fill="none" stroke="var(--diag)" stroke-dasharray="4 3"/>
+      <text x="40" y="12" font-size="11">context window (trigram = last 2)</text>
+      <path d="M228,35 L270,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#ar2)"/>
+      <rect class="b" x="273" y="20" width="110" height="30" rx="5"/><text x="288" y="40">predict "visit"</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q5</span> Lightweight headline next-word predictor.</p>
+      <div class="scn">Small data, no big neural net.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>N-gram model:</b> estimate P(next word | last N-1 words) by <b>counting</b> how often sequences appeared in the article collection.</li>
+          <li>Example (trigram): P("visit" | "places","to") = count("places to visit") / count("places to").</li>
+          <li><b>Context size (N):</b> larger N = more context but needs much more data and many combos are unseen; smaller N = less context but more reliable counts.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "N-gram = <b>count and divide</b>, looking back N-1 words." Window slides along.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q6</span> Search-engine query completion ranking.</p>
+      <div class="scn">Rank words after "best places to…".</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>N-gram estimates P(word | previous N-1 words) from counts and ranks completions by it.</li>
+          <li><b>Advantages:</b> simple, fast, cheap, explainable.</li>
+          <li><b>Limits of fixed window:</b> can't use context beyond N-1 words; long-distance meaning is lost; many sequences unseen (zero counts).</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> Fixed window = <b>short memory</b>. Fast but forgets anything older than N.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q7</span> Academic-phrase autocomplete from exam/research text.</p>
+      <div class="scn">Learn common sequences, no neural net.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Build N-gram counts from the exam/research corpus → learns frequent academic phrases ("according to the results", "as shown in").</li>
+          <li>On partial input, pick the highest-probability next word/phrase from the counts.</li>
+          <li>Cheap to train and run; good when phrases repeat a lot.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Frequent phrase = high count = top suggestion."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q8</span> Poor predictions on uncommon word combos.</p>
+      <div class="scn">Rare sequences break frequency model.</div>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>N-gram relies on <b>seen frequencies</b>. Rare/unseen combos get zero or tiny counts → <b>data sparsity</b> → bad predictions.</li>
+          <li><b>Fix:</b> use <b>smoothing</b> (give unseen combos a small probability) and <b>back-off</b> (fall back to shorter N-grams when the long one is unseen).</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> Unseen = zero problem → <b>smooth it</b> (never let probability be exactly 0).</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Advanced Tokenization (Subword / BPE)</span><span class="tag">Q9–Q12</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Subword tokenization splits unknown words into known pieces</div>
+      <svg viewBox="0 0 560 60"><defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="5" y="16" width="200" height="28" rx="5"/><text x="18" y="35">customerTransaction</text>
+      <path d="M208,30 L250,30" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#ar3)"/>
+      <rect class="b" x="255" y="16" width="70" height="28" rx="5"/><text x="268" y="35">customer</text>
+      <rect class="b" x="330" y="16" width="100" height="28" rx="5"/><text x="345" y="35">Transaction</text>
+      <text x="255" y="58" font-size="11">known pieces → model handles new words</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q9</span> Social-media text (#hashtags, @users, URLs, emojis).</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Simple whitespace tokenizers mishandle these. Use <b>advanced tokenization</b>: special rules/patterns for URLs, mentions, hashtags, emojis, plus <b>subword</b> splitting for odd words.</li>
+          <li>Correct <b>token boundaries</b> matter because every later step (representation, classification) depends on clean tokens — wrong boundaries = wrong meaning.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Garbage tokens in = garbage NLP out." Boundaries first.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q10</span> Coding assistant — new variable names.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Subword tokenizer</b> (BPE/WordPiece) breaks <code>customerTransactionHistory</code> into known pieces (customer + Transaction + History).</li>
+          <li>So unseen words still become familiar units → the model can process words it never saw in training.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Split the unknown into knowns" (see diagram above).</div>
+    </div>
+    <div class="card"><p><span class="qid">Q11</span> Multilingual chatbot — inconsistent tokens.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Redesign the tokenization stage: <b>normalize</b> (lowercase, fix punctuation/contractions), handle product codes, then apply a <b>shared subword vocabulary</b> trained across languages.</li>
+          <li>Result: similar messages → consistent token sequences for later NLP.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Normalize → then subword." Same input, same tokens, every time.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q12</span> New product names — avoid growing vocabulary.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Subword tokenization</b> represents new names from existing pieces, so no need to keep adding whole new words to the vocabulary.</li>
+          <li><b>Trade-off:</b> smaller vocabulary → words split into more pieces → <b>longer sequences</b> (slower). Bigger vocabulary → shorter sequences but more memory. Pick a balance.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Small vocab = long sequence; big vocab = heavy memory." Balance the two.</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Word Representation (Embeddings)</span><span class="tag">Q13–Q16</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Embeddings: similar-meaning words sit close in vector space</div>
+      <svg viewBox="0 0 560 120">
+      <line x1="30" y1="100" x2="30" y2="10" stroke="var(--diag)" stroke-width="1"/>
+      <line x1="30" y1="100" x2="540" y2="100" stroke="var(--diag)" stroke-width="1"/>
+      <circle cx="120" cy="40" r="4" class="ac"/><text x="128" y="44">excellent</text>
+      <circle cx="140" cy="55" r="4" class="ac"/><text x="148" y="59">outstanding</text>
+      <circle cx="420" cy="80" r="4" class="ac"/><text x="300" y="84" text-anchor="end">poor</text>
+      <circle cx="440" cy="68" r="4" class="ac"/><text x="330" y="72" text-anchor="end">unsatisfactory</text>
+      <text x="60" y="30" font-size="11">good cluster</text><text x="360" y="110" font-size="11">bad cluster</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q13</span> Recommend from reviews — "excellent" vs "poor".</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Word representation (embeddings)</b> turns each word into a vector of numbers learned from context.</li>
+          <li>Words with similar meaning get <b>nearby vectors</b>; <b>cosine similarity</b> measures closeness.</li>
+          <li>So "excellent"≈"outstanding" (both positive); the recommender groups reviews by meaning, not exact words.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Word → arrow. Similar meaning → arrows point the same way."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q14</span> "bank" (money) vs "bank" (river) treated same.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Basic (static) embeddings</b> give one fixed vector per word → same vector for both "bank" meanings. Limitation: no context.</li>
+          <li>Need <b>contextual embeddings</b> (ELMo/BERT-style) that give a different vector depending on surrounding words.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "One word, many meanings → need <b>context-aware</b> vectors."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q15</span> Agriculture terms with useful relationships.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Train embeddings on agriculture text → related terms ("soil moisture", "irrigation") land near each other.</li>
+          <li>Vector math captures relationships; downstream models reuse these to predict/analyze better.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Train on your domain → vectors learn your world."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q16</span> Group student questions with different wording.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>"exam preparation" ≈ "test revision" ≈ "study for assessment" → embeddings give them close vectors.</li>
+          <li>Group by vector similarity → questions about the same concept cluster together even with different words.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Different words, same vector neighborhood = same topic."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Smoothing Techniques</span><span class="tag">Q17–Q20</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Smoothing: shave a little from seen words, give it to unseen</div>
+      <svg viewBox="0 0 560 90">
+      <rect x="40" y="20" width="60" height="50" class="b"/><text x="50" y="84" font-size="11">seen</text>
+      <rect x="110" y="30" width="60" height="40" class="b"/><text x="120" y="84" font-size="11">seen</text>
+      <rect x="180" y="60" width="60" height="10" class="b"/><text x="188" y="84" font-size="11">unseen (0→tiny)</text>
+      <text x="300" y="30" font-size="12">before: unseen = 0</text>
+      <text x="300" y="55" font-size="12">after: unseen = small &gt; 0</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q17</span> Weather chatbot — new winter word combos.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Unseen combos get probability 0 in a plain N-gram → model rejects valid input.</li>
+          <li><b>Smoothing</b> gives every unseen combo a <b>small non-zero probability</b>, so the model still accepts and ranks them.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Smoothing = <b>never say 0</b>." Keep a little probability for surprises.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q18</span> Finance — valid new phrase gets zero probability.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Happens because the exact sequence never appeared in training (zero count).</li>
+          <li>Smoothing (e.g. <b>add-one/Laplace</b>, Kneser-Ney) <b>redistributes</b> probability mass from seen to unseen events, so valid new phrases get a fair, non-zero score.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Steal a crumb from the rich (seen) to feed the poor (unseen)."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q19</span> Language-learning app, small corpus, tiny probabilities.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Data sparsity:</b> small corpus → many valid sentences rarely/never seen → extreme-low probabilities.</li>
+          <li>Smoothing lifts these low/zero probabilities → model is more robust to unusual-but-valid input.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Small data = many holes. Smoothing fills the holes."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q20</span> Small corpus vs large corpus — smoothing need.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Smaller corpus → poorer vocabulary coverage → more zero-frequency combos → <b>needs more smoothing</b>.</li>
+          <li>Larger corpus → better coverage → fewer zeros → <b>less smoothing</b> needed.</li>
+          <li>Relationship: coverage goes up with corpus size; smoothing dependence goes down.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "More data → fewer holes → less smoothing."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Chunking Strategies</span><span class="tag">Q21–Q24</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Chunking groups related words into meaningful phrases</div>
+      <svg viewBox="0 0 560 60">
+      <text x="10" y="25" font-size="12">machine learning engineer joined the data science team</text>
+      <rect x="8" y="10" width="178" height="22" rx="5" fill="none" stroke="var(--diag)" stroke-width="1.5"/>
+      <text x="30" y="52" font-size="11">[ chunk: job role ]</text>
+      <rect x="300" y="10" width="150" height="22" rx="5" fill="none" stroke="var(--diag)" stroke-width="1.5"/>
+      <text x="320" y="52" font-size="11">[ chunk: team ]</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q21</span> Recruitment — find phrases like "machine learning engineer".</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li><b>Chunking</b> groups neighbouring words into phrases (noun phrases) <b>after POS tagging</b>, before deeper analysis.</li>
+          <li>Pulls out meaningful multi-word units ("cloud computing skills") instead of isolated words.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Chunk = <b>glue related words</b> into one phrase box."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q22</span> News monitoring — organizations/locations/concepts.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Chunking forms phrase-level units, which represent meaning better than single words.</li>
+          <li>Useful for <b>information extraction</b> (feeding named entities/phrases to the next stage).</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Phrases carry meaning that single words lose."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q23</span> Healthcare — "high blood pressure" etc.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Chunking groups "high blood pressure" as one medical concept before classification.</li>
+          <li>Grouped tokens are more informative than "high"+"blood"+"pressure" separately.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "3 words, 1 meaning → chunk them."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q24</span> Travel reviews — chunk before sentiment.</p>
+      <div class="ans"><b>Answer:</b>
+        <ul>
+          <li>Chunk phrases like "beautiful mountain location" before sentiment/recommendation analysis → cleaner features.</li>
+          <li><b>Risk:</b> wrong chunk boundaries split or merge phrases incorrectly → wrong sentiment and worse final results.</li>
+        </ul></div>
+      <div class="trick">🧠 <b>Trick:</b> "Good chunk = good feature; bad boundary = bad answer."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>End-to-End NLP Pipelines</span><span class="tag">Q25–Q34</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Standard NLP pipeline (draw this for full marks)</div>
+      <svg viewBox="0 0 580 70"><defs><marker id="arp" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="4" y="20" width="78" height="30" rx="5"/><text x="14" y="39" font-size="11">Raw text</text>
+      <path d="M84,35 L104,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arp)"/>
+      <rect class="b" x="106" y="20" width="92" height="30" rx="5"/><text x="112" y="39" font-size="11">Clean+Tokenize</text>
+      <path d="M200,35 L220,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arp)"/>
+      <rect class="b" x="222" y="20" width="88" height="30" rx="5"/><text x="230" y="39" font-size="11">Represent</text>
+      <path d="M312,35 L332,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arp)"/>
+      <rect class="b" x="334" y="20" width="84" height="30" rx="5"/><text x="342" y="39" font-size="11">Chunk/Ling.</text>
+      <path d="M420,35 L440,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arp)"/>
+      <rect class="b" x="442" y="20" width="88" height="30" rx="5"/><text x="450" y="39" font-size="11">Model/Output</text>
+      </svg>
+    </div>
+    <p class="scn">Core answer for all pipeline questions: <b>Raw → Clean/Normalize → Tokenize → Represent (embeddings) → Linguistic (POS/chunk) → Model → Output.</b> Errors early (bad tokenizing) spread downstream, so clean early.</p>
+    <div class="card"><p><span class="qid">Q25</span> Classify e-commerce reviews (quality/delivery/price/service).</p>
+      <div class="ans"><b>Answer:</b> Raw review → clean (fix spelling, remove noise) → tokenize (subword) → embeddings → (optional chunk) → classifier → category label. Train on labelled reviews; output the predicted class.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Clean → Token → Vector → Model → Label." Say the 5 stages in order.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q26</span> Government complaints — subject + urgency.</p>
+      <div class="ans"><b>Answer:</b> Same pipeline; two outputs (topic + urgency). <b>Key point:</b> early errors (bad cleaning/tokenizing) propagate → wrong classification later. So validate each early stage.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Early mistake = later disaster." Fix upstream first.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q27</span> Student feedback analysis — explain each stage.</p>
+      <div class="ans"><b>Answer:</b> <b>Text prep</b> (clean/normalize) → <b>representation</b> (embeddings turn text to numbers) → <b>linguistic processing</b> (POS/chunk find phrases) → <b>analysis</b> (classify/summarize). Each stage prepares input for the next.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Prep → Represent → Linguistic → Analyze."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q28</span> News from many sources — standardize.</p>
+      <div class="ans"><b>Answer:</b> A fixed pipeline normalizes different styles/formats into one clean token+vector form. Tokenization, representation and linguistic steps must use the <b>same rules for all sources</b> → consistent input to downstream models.</div>
+      <div class="trick">🧠 <b>Trick:</b> "One pipeline = one standard = fewer inconsistencies."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q29</span> Smart-city citizen messages — combine techniques.</p>
+      <div class="ans"><b>Answer:</b> Tokenize (handle abbreviations/typos) → embeddings (map different wordings of same issue together) → chunk (group "road damage", "traffic jam") → language modeling (understand/normalize) → route the message. All four work in sequence.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Token + Vector + Chunk + LM = understand messy citizen text."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q30</span> Social-media trends — small corpus, new slang.</p>
+      <div class="ans"><b>Answer:</b> Use <b>subword tokenization</b> (handles new hashtags/words), <b>embeddings</b> (semantic grouping), and <b>smoothing</b> (handles sparse/new combos). Recommended combo: subword + embeddings + smoothing for robustness on small, fast-changing data.</div>
+      <div class="trick">🧠 <b>Trick:</b> "New words → subword; sparse data → smoothing."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q31</span> Exam platform — extract key phrases from answers.</p>
+      <div class="ans"><b>Answer:</b> Tokenize answer → embeddings → chunk to pull key phrases → pass representations to the evaluator. Chunking + embeddings give useful phrase-level features.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Token → Vector → Chunk = key-phrase extractor."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q32</span> Finance — statistical model, common + new terms.</p>
+      <div class="ans"><b>Answer:</b> <b>Challenges:</b> statistical (N-gram) models struggle with vocabulary coverage and unseen sequences. <b>Strategy:</b> subword tokenization + smoothing + back-off so new terminology still gets reasonable probabilities. Lightweight, no neural net.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Stat model weak spot = unseen words → subword + smoothing patch it."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q33</span> Multilingual support — normalize then intent.</p>
+      <div class="ans"><b>Answer:</b> Normalize + tokenize (shared multilingual subword vocab) → embeddings map different phrasings of the same problem together → then intent analysis. Pipeline makes varied inputs comparable.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Normalize → embed → same meaning meets same vector."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q34</span> Justify each component in a review pipeline.</p>
+      <div class="ans"><b>Answer:</b> <b>Advanced tokenization</b> = handles new vocabulary; <b>word representation</b> = captures meaning/similarity; <b>smoothing</b> = handles sparse/unseen combos; <b>chunking</b> = extracts meaningful phrases. Each solves one weakness → together an efficient, robust pipeline.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Token(new) · Vector(meaning) · Smooth(sparse) · Chunk(phrase)."</div>
+    </div>
+  </div>
+</details>
+
+<!-- ================= UNIT 2 ================= -->
+<div class="unit">UNIT 2 — Neural Language Models & Transformers</div>
+
+<details class="topic">
+  <summary><span>Feed-Forward Language Models</span><span class="tag">Q35–Q37</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 FFNN LM: fixed window → hidden layer → softmax over vocab</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="arf" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="4" y="20" width="130" height="30" rx="5"/><text x="14" y="39" font-size="11">last 3 words (fixed)</text>
+      <path d="M136,35 L160,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arf)"/>
+      <rect class="b" x="162" y="20" width="100" height="30" rx="5"/><text x="178" y="39" font-size="11">hidden layer</text>
+      <path d="M264,35 L288,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arf)"/>
+      <rect class="b" x="290" y="20" width="120" height="30" rx="5"/><text x="302" y="39" font-size="11">softmax → P(next)</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q35</span> Email next-word with fixed previous words.</p>
+      <div class="ans"><b>Answer:</b> FFNN LM takes a <b>fixed number of previous words</b> as input, passes them through a hidden layer, and outputs a probability over the vocabulary (softmax) for the next word. <b>Limit:</b> fixed window → cannot use words beyond the window → weak on long sentences.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Fixed window brain — remembers only the last few words."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q36</span> Only last 3 words → misses earlier meaning.</p>
+      <div class="ans"><b>Answer:</b> Cause = the <b>fixed window</b> throws away anything older than 3 words. <b>Fix:</b> use <b>sequential models (RNN/LSTM)</b> that carry a hidden state across the whole sentence, so earlier context still influences the prediction.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Window too short → switch to RNN's running memory."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q37</span> Why FFNN attractive for a small app.</p>
+      <div class="ans"><b>Answer:</b> Simple architecture, fast to train/run, low compute — good for short sentences where only local (few-word) context matters. Captures short-range patterns well.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Cheap + simple + good for short context."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>RNN</span><span class="tag">Q38–Q40</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 RNN unrolled: hidden state passes left→right</div>
+      <svg viewBox="0 0 560 80"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="20" y="30" width="60" height="30" rx="5"/><text x="42" y="49">h1</text>
+      <rect class="b" x="140" y="30" width="60" height="30" rx="5"/><text x="162" y="49">h2</text>
+      <rect class="b" x="260" y="30" width="60" height="30" rx="5"/><text x="282" y="49">h3</text>
+      <rect class="b" x="380" y="30" width="60" height="30" rx="5"/><text x="402" y="49">h4</text>
+      <path d="M82,45 L138,45" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M202,45 L258,45" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M322,45 L378,45" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="25" y="22" font-size="11">x1</text><text x="145" y="22" font-size="11">x2</text><text x="265" y="22" font-size="11">x3</text><text x="385" y="22" font-size="11">x4</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q38</span> Support chat processed message-by-message.</p>
+      <div class="ans"><b>Answer:</b> An <b>RNN</b> reads the sequence one step at a time and keeps a <b>hidden state</b> summarizing what it has seen. Each step: new hidden = f(previous hidden, current input) → information is passed from one time step to the next (see diagram).</div>
+      <div class="trick">🧠 <b>Trick:</b> "RNN = running memory passed hand-to-hand along the sequence."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q39</span> Long articles → performance drops.</p>
+      <div class="ans"><b>Answer:</b> Over long sequences the hidden state must cram too much; gradients shrink (<b>vanishing gradient</b>), so early information fades and learning long dependencies becomes hard.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Long sequence → memory fades → vanishing gradient."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q40</span> Long multi-paragraph reviews lose the start.</p>
+      <div class="ans"><b>Answer:</b> Same reason — a single hidden state can't hold long history; distant early info is forgotten. The longer the sequence, the weaker the recurrent memory. (Fix comes with LSTM/GRU.)</div>
+      <div class="trick">🧠 <b>Trick:</b> "RNN forgets the beginning of long texts."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>LSTM and GRU</span><span class="tag">Q41–Q44</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 LSTM cell = memory line + gates that decide keep/forget/add</div>
+      <svg viewBox="0 0 560 80">
+      <rect class="b" x="30" y="25" width="420" height="34" rx="8"/><text x="250" y="47" text-anchor="middle">Cell state (long-term memory)</text>
+      <circle cx="120" cy="42" r="12" class="b"/><text x="120" y="46" text-anchor="middle" font-size="10">forget</text>
+      <circle cx="250" cy="42" r="12" class="b"/><text x="250" y="46" text-anchor="middle" font-size="10">input</text>
+      <circle cx="380" cy="42" r="12" class="b"/><text x="380" y="46" text-anchor="middle" font-size="10">output</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q41</span> Keep company name until a later event.</p>
+      <div class="ans"><b>Answer:</b> <b>LSTM</b> has a <b>cell (memory) line</b> plus <b>gates</b> (forget / input / output) that decide what to keep, add, or output. This lets it retain important info (the company name) across many steps until needed.</div>
+      <div class="trick">🧠 <b>Trick:</b> "LSTM gates = keep / add / forget switches on a memory line."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q42</span> LSTM vs GRU for IoT.</p>
+      <div class="ans"><b>Answer:</b> <b>LSTM</b> = 3 gates + separate cell state (more parameters, more control). <b>GRU</b> = 2 gates, no separate cell (simpler, fewer parameters, faster). Choose on data size, compute budget, and accuracy need.</div>
+      <div class="trick">🧠 <b>Trick:</b> "LSTM = 3 gates (powerful); GRU = 2 gates (lean)."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q43</span> Mobile app — memory/speed constrained.</p>
+      <div class="ans"><b>Answer:</b> GRU is smaller, fewer parameters, faster inference, less memory → better for resource-constrained devices. LSTM gives slightly finer control for very long dependencies. <b>Recommend GRU</b> here (speed/memory win), test accuracy to confirm.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Tight device → GRU (lighter)."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q44</span> Basic RNN forgets earlier statements.</p>
+      <div class="ans"><b>Answer:</b> <b>Gated</b> architectures (LSTM/GRU) use gates to <b>selectively update and keep</b> information, so important earlier context survives. Selective updating = keep useful, drop useless → better long-range retention than plain RNN.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Gates choose what to remember → beat forgetful RNN."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Sequence-to-Sequence (Encoder–Decoder)</span><span class="tag">Q45–Q48</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Seq2Seq: encoder → context vector → decoder</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="ars" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="20" width="140" height="30" rx="5"/><text x="30" y="39" font-size="11">Encoder (reads input)</text>
+      <path d="M152,35 L190,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#ars)"/>
+      <rect class="b" x="192" y="20" width="110" height="30" rx="5"/><text x="205" y="39" font-size="11">context vector</text>
+      <path d="M304,35 L342,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#ars)"/>
+      <rect class="b" x="344" y="20" width="150" height="30" rx="5"/><text x="360" y="39" font-size="11">Decoder (writes output)</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q45</span> Translate short reports, different lengths.</p>
+      <div class="ans"><b>Answer:</b> <b>Encoder</b> reads the whole source sentence into a <b>context vector</b>; <b>decoder</b> generates the target one word at a time from that context. Input and output lengths can differ because generation stops at an end token, not at input length.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Read fully (encoder) → write freshly (decoder)." Lengths free.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q46</span> Summarize long complaints into short summaries.</p>
+      <div class="ans"><b>Answer:</b> Encoder compresses the long complaint into a meaning vector; decoder produces a shorter summary keeping key info. <b>Encoder = understand; Decoder = produce.</b></div>
+      <div class="trick">🧠 <b>Trick:</b> "Encoder understands, decoder speaks."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q47</span> Translate questions, not word-aligned.</p>
+      <div class="ans"><b>Answer:</b> Encoder represents the input sequence as hidden states/context; decoder generates target words based on that context, not word-by-word alignment. Handles non-aligned languages naturally.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Meaning in, meaning out — no 1-to-1 word match needed."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q48</span> Fixed-rule vs seq2seq for email summaries.</p>
+      <div class="ans"><b>Answer:</b> Fixed rules break on varied length/structure. Seq2seq learns to transform variable-length input → variable-length output and generalizes. <b>Recommend seq2seq</b> because emails vary a lot; rules can't cover all cases.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Varied input → learn it (seq2seq), don't hand-rule it."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Attention Mechanism</span><span class="tag">Q49–Q51</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Attention: weight each input by relevance, then sum</div>
+      <svg viewBox="0 0 560 90"><defs><marker id="ara" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="10" width="90" height="22" rx="4"/><text x="18" y="25" font-size="10">word1 (0.1)</text>
+      <rect class="b" x="10" y="36" width="90" height="22" rx="4"/><text x="18" y="51" font-size="10">word2 (0.7)★</text>
+      <rect class="b" x="10" y="62" width="90" height="22" rx="4"/><text x="18" y="77" font-size="10">word3 (0.2)</text>
+      <path d="M102,47 L170,47" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#ara)"/>
+      <rect class="b" x="172" y="36" width="150" height="22" rx="4"/><text x="182" y="51" font-size="10">weighted sum (focus)</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q49</span> Long contracts — focus on relevant clause.</p>
+      <div class="ans"><b>Answer:</b> <b>Attention</b> gives each input part a <b>weight</b> showing how relevant it is to the current output, then forms a weighted sum. Relevant clauses get high weight, irrelevant text low → the model focuses instead of treating everything equally.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Attention = spotlight: shine more light on relevant words."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q50</span> Wrong translation from over-focusing.</p>
+      <div class="ans"><b>Answer:</b> Attention weights decide which input parts influence each output word. If weights over-focus on one part, output is wrong. Well-spread weights use the right evidence → attention distribution directly shapes the output.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Bad weights = bad focus = bad output."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q51</span> Only small part of a long report is relevant.</p>
+      <div class="ans"><b>Answer:</b> Attention dynamically re-focuses on the relevant portion per query, instead of squeezing everything into one fixed vector (the seq2seq bottleneck). So long inputs are handled better.</div>
+      <div class="trick">🧠 <b>Trick:</b> "One fixed vector forgets; attention looks back at everything."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Transformer Variants & Implementation</span><span class="tag">Q52–Q54</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Three Transformer shapes by job</div>
+      <svg viewBox="0 0 560 70">
+      <rect class="b" x="10" y="20" width="150" height="34" rx="6"/><text x="22" y="41" font-size="11">Encoder-only (understand)</text>
+      <rect class="b" x="200" y="20" width="150" height="34" rx="6"/><text x="214" y="41" font-size="11">Decoder-only (generate)</text>
+      <rect class="b" x="390" y="20" width="160" height="34" rx="6"/><text x="400" y="41" font-size="11">Enc-Dec (both / translate)</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q52</span> Why implementations differ by goal.</p>
+      <div class="ans"><b>Answer:</b> <b>Encoder-only</b> (BERT) = understanding/classification. <b>Decoder-only</b> (GPT) = generation. <b>Encoder-decoder</b> (T5) = transform one sequence to another. Pick the shape that matches the task.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Understand=encoder, Generate=decoder, Transform=both."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q53</span> Evaluate three designs for 3 tasks.</p>
+      <div class="ans"><b>Answer:</b> Document classification → encoder-only. Text generation → decoder-only. Conversation (understand + respond) → encoder-decoder or strong decoder-only. Match architecture to task type.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Classify→BERT, Write→GPT, Chat→both."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q54</span> Organize Transformer into stages.</p>
+      <div class="ans"><b>Answer:</b> Stages: <b>tokenize → embed + positional encoding → (multi-head self-attention → add&norm → feed-forward → add&norm) × N layers → output head</b>. Each block refines token representations using attention + feed-forward.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Embed+Position → Attention → FFN → Norm, repeated N times."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Scaled Dot-Product Attention</span><span class="tag">Q55–Q56</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Formula to draw: softmax(QKᵀ / √dₖ) · V</div>
+      <svg viewBox="0 0 560 50"><defs><marker id="arsd" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="12" width="90" height="26" rx="5"/><text x="20" y="29" font-size="11">Q·Kᵀ (match)</text>
+      <path d="M102,25 L130,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsd)"/>
+      <rect class="b" x="132" y="12" width="70" height="26" rx="5"/><text x="142" y="29" font-size="11">÷ √dₖ</text>
+      <path d="M204,25 L232,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsd)"/>
+      <rect class="b" x="234" y="12" width="90" height="26" rx="5"/><text x="246" y="29" font-size="11">softmax</text>
+      <path d="M326,25 L354,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsd)"/>
+      <rect class="b" x="356" y="12" width="110" height="26" rx="5"/><text x="366" y="29" font-size="11">× V = output</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q55</span> Match query to relevant terms, then normalize.</p>
+      <div class="ans"><b>Answer:</b> Compute similarity <b>Q·Kᵀ</b> between query and keys → divide by <b>√dₖ</b> (scaling) → <b>softmax</b> to get weights → multiply by <b>V</b> to get the focused output. Scaling keeps the numbers from getting too large.</div>
+      <div class="trick">🧠 <b>Trick:</b> "<b>QK over root-d, softmax, times V.</b>"</div>
+    </div>
+    <div class="card"><p><span class="qid">Q56</span> Large dimension → unstable attention.</p>
+      <div class="ans"><b>Answer:</b> With large dₖ, dot products become big → softmax gets extreme (near 0/1) and gradients vanish. Dividing by <b>√dₖ</b> shrinks them to a stable range → smoother softmax, stable training.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Big dot products explode softmax → √dₖ cools them down."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Self-Attention</span><span class="tag">Q57–Q58</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Self-attention: every token looks at every other token</div>
+      <svg viewBox="0 0 560 70">
+      <circle cx="80" cy="35" r="16" class="b"/><text x="80" y="39" text-anchor="middle" font-size="10">The</text>
+      <circle cx="220" cy="35" r="16" class="b"/><text x="220" y="39" text-anchor="middle" font-size="10">manager</text>
+      <circle cx="360" cy="35" r="16" class="b"/><text x="360" y="39" text-anchor="middle" font-size="10">it</text>
+      <path d="M236,35 L344,35" stroke="var(--diag)" stroke-width="1.2"/>
+      <path d="M96,35 L344,30" stroke="var(--diag)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="260" y="22" font-size="10">"it" attends to "manager"</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q57</span> Word meaning depends on far-away word.</p>
+      <div class="ans"><b>Answer:</b> In <b>self-attention</b> every token computes attention to all other tokens in the <b>same</b> sequence, so distant tokens can interact directly (one step, no passing through many steps). Distance doesn't block interaction.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Self-attention = everyone talks to everyone, any distance."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q58</span> Relationships in "The manager approved… after reviewing…".</p>
+      <div class="ans"><b>Answer:</b> Each token's new representation = weighted mix of all tokens it finds relevant. So "project" can pull in info from "approved" and "proposal". Self-attention lets each word absorb context from the whole sentence.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Each word rebuilt from the words it cares about."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Multi-Head Attention</span><span class="tag">Q59–Q60</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Multi-head: several attentions in parallel, then joined</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="8" width="90" height="18" rx="4"/><text x="18" y="21" font-size="10">head1: grammar</text>
+      <rect class="b" x="10" y="30" width="90" height="18" rx="4"/><text x="18" y="43" font-size="10">head2: meaning</text>
+      <rect class="b" x="10" y="52" width="90" height="18" rx="4"/><text x="18" y="65" font-size="10">head3: long-range</text>
+      <path d="M102,39 L150,39" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arm)"/>
+      <rect class="b" x="152" y="28" width="120" height="22" rx="5"/><text x="162" y="43" font-size="11">concat → richer</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q59</span> Capture grammar + semantic + long-distance.</p>
+      <div class="ans"><b>Answer:</b> <b>Multi-head attention</b> runs several attention heads in parallel, each learning a different relationship pattern, then concatenates them. More heads = richer, multiple views of relationships vs one single pattern.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Many heads = many lenses on the sentence at once."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q60</span> Is one attention mechanism enough?</p>
+      <div class="ans"><b>Answer:</b> No — one head captures one type of relation. Multiple heads learn <b>complementary</b> relations (terminology, structure, context) simultaneously → better for a search system needing all three.</div>
+      <div class="trick">🧠 <b>Trick:</b> "One head = one skill; many heads = a team."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Positional Encoding</span><span class="tag">Q61–Q62</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Add position info to each token embedding</div>
+      <svg viewBox="0 0 560 50"><defs><marker id="arpe" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="12" width="110" height="26" rx="5"/><text x="20" y="29" font-size="11">word embedding</text>
+      <text x="128" y="30" font-size="16">+</text>
+      <rect class="b" x="145" y="12" width="110" height="26" rx="5"/><text x="155" y="29" font-size="11">position vector</text>
+      <path d="M258,25 L286,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arpe)"/>
+      <rect class="b" x="288" y="12" width="150" height="26" rx="5"/><text x="300" y="29" font-size="11">knows word + place</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q61</span> Same words, different order.</p>
+      <div class="ans"><b>Answer:</b> Transformers read all tokens in parallel, so they have <b>no built-in order</b>. <b>Positional encoding</b> adds a position signal (sine/cosine or learned vector) to each token embedding → model can tell order apart. Order changes meaning ("dog bites man" vs "man bites dog").</div>
+      <div class="trick">🧠 <b>Trick:</b> "Transformer is order-blind → stamp a position on each word."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q62</span> Rearranged sentences look the same.</p>
+      <div class="ans"><b>Answer:</b> Because positions weren't represented. Token order matters in language; add positional encoding to the embeddings so the model distinguishes word positions and captures order.</div>
+      <div class="trick">🧠 <b>Trick:</b> "No position = word-bag; add position = real sentence."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Layer Normalization</span><span class="tag">Q63–Q64</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q63</span> Deep Transformer hard to train.</p>
+      <div class="ans"><b>Answer:</b> <b>Layer Normalization</b> rescales each layer's activations to a stable mean/variance, so values don't blow up or shrink as they pass through many layers → smoother, faster, more stable training.</div>
+      <div class="trick">🧠 <b>Trick:</b> "LayerNorm = keep every layer's numbers on the same scale."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q64</span> Unstable training despite good optimizer.</p>
+      <div class="ans"><b>Answer:</b> Intermediate representations can drift in magnitude between layers. LayerNorm normalizes them per token, controlling this drift → stable intermediate values → stable Transformer training.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Drifting activations → normalize each layer → stable."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Greedy Search</span><span class="tag">Q65–Q66</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q65</span> Headlines pick highest-probability word each step.</p>
+      <div class="ans"><b>Answer:</b> <b>Greedy search</b> takes the single most-likely word at every step. Fast but <b>short-sighted</b>: the best local word can lead to a poor overall sentence, because it never reconsiders earlier choices.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Greedy = grab best now, regret later."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q66</span> Good start, awkward ending.</p>
+      <div class="ans"><b>Answer:</b> Each locally best choice is made independently, so early greedy picks can force bad later words. A broader search (beam) keeps several options and finds a better full sequence.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Local best ≠ global best → widen the search."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Beam Search</span><span class="tag">Q67–Q68</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Beam search keeps top-k partial sequences (here k=2)</div>
+      <svg viewBox="0 0 560 90"><defs><marker id="arb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="35" width="50" height="22" rx="4"/><text x="25" y="50" font-size="11">start</text>
+      <path d="M62,46 L110,22" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arb)"/>
+      <path d="M62,46 L110,66" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arb)"/>
+      <rect class="b" x="112" y="10" width="60" height="22" rx="4"/><text x="122" y="25" font-size="11">cand A</text>
+      <rect class="b" x="112" y="56" width="60" height="22" rx="4"/><text x="122" y="71" font-size="11">cand B</text>
+      <text x="200" y="48" font-size="11">keep best k at each step → better full sequence</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q67</span> Subtitles — keep several candidates.</p>
+      <div class="ans"><b>Answer:</b> <b>Beam search</b> keeps the top-k best partial sequences at each step instead of just one, then picks the best complete one. <b>Trade-off:</b> larger beam = better quality but more computation.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Beam = keep the best few paths, not just one."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q68</span> Bigger beam improves but slows.</p>
+      <div class="ans"><b>Answer:</b> Larger beam size explores more candidates → better translations but higher compute and latency. Balance: choose a beam size (e.g. 4–8) that gives good quality within acceptable response time.</div>
+      <div class="trick">🧠 <b>Trick:</b> "More beams = better + slower → pick the sweet spot."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Semantic Search Engines</span><span class="tag">Q69–Q71</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Semantic search: compare meaning vectors, not exact words</div>
+      <svg viewBox="0 0 560 60"><defs><marker id="arse" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="16" width="120" height="26" rx="5"/><text x="20" y="33" font-size="11">query → vector</text>
+      <path d="M132,29 L170,29" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arse)"/>
+      <rect class="b" x="172" y="16" width="150" height="26" rx="5"/><text x="182" y="33" font-size="11">nearest doc vectors</text>
+      <path d="M324,29 L362,29" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arse)"/>
+      <rect class="b" x="364" y="16" width="150" height="26" rx="5"/><text x="374" y="33" font-size="11">related results</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q69</span> "fake news detection" — papers lack exact words.</p>
+      <div class="ans"><b>Answer:</b> Embed query and documents as vectors; retrieve by <b>vector similarity</b>, so conceptually related papers match even without the exact words. Semantic matching beats keyword matching for meaning-based needs.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Match meaning, not spelling."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q70</span> "comfortable shoes…" vs "cushioned footwear".</p>
+      <div class="ans"><b>Answer:</b> Both map to nearby vectors (same meaning), so semantic search links the user's intent to differently-worded products. Advantage: understands synonyms/intent, not just exact text.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Synonyms live in the same vector neighborhood."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q71</span> Replace keyword search with semantic.</p>
+      <div class="ans"><b>Answer:</b> <b>Benefits:</b> concept-level retrieval, handles synonyms/intent, better UX. <b>Limits:</b> needs embeddings + vector index (cost), can miss exact codes/rare terms. <b>Recommend hybrid</b> (semantic + keyword) for best coverage.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Semantic for meaning, keyword for exact codes → combine."</div>
+    </div>
+  </div>
+</details>
+
+<!-- ================= UNIT 3 ================= -->
+<div class="unit">UNIT 3 — Foundation Models & Knowledge-Augmented NLP</div>
+
+<details class="topic">
+  <summary><span>Foundation Models</span><span class="tag">Q72–Q74</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Foundation model: pretrain once → adapt to many tasks</div>
+      <svg viewBox="0 0 560 80"><defs><marker id="arfm" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="28" width="160" height="28" rx="6"/><text x="22" y="46" font-size="11">Pretrain on broad data</text>
+      <path d="M172,42 L210,20" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arfm)"/>
+      <path d="M172,42 L210,42" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arfm)"/>
+      <path d="M172,42 L210,64" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arfm)"/>
+      <rect class="b" x="212" y="8" width="130" height="22" rx="5"/><text x="222" y="23" font-size="11">summarization</text>
+      <rect class="b" x="212" y="31" width="130" height="22" rx="5"/><text x="222" y="46" font-size="11">Q&amp;A</text>
+      <rect class="b" x="212" y="54" width="130" height="22" rx="5"/><text x="222" y="69" font-size="11">assistant</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q72</span> Healthcare startup, many apps.</p>
+      <div class="ans"><b>Answer:</b> A <b>foundation model</b> is pre-trained on huge broad data and gives general language ability. Reuse it as a common base for summarization, Q&A, assistance — just adapt/prompt it. Saves data + compute vs training each from scratch.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Train once broadly, reuse everywhere."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q73</span> One model for many tasks — why it works.</p>
+      <div class="ans"><b>Answer:</b> Broad pre-training gives <b>general, transferable</b> language knowledge, so one model handles many tasks via prompting/fine-tuning. <b>Benefits:</b> reuse, less data/compute. <b>Challenges:</b> large size, bias, may need domain adaptation.</div>
+      <div class="trick">🧠 <b>Trick:</b> "General knowledge → transfers to many jobs."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q74</span> Build from scratch vs adopt foundation model.</p>
+      <div class="ans"><b>Answer:</b> Scratch = huge time/data/compute, full control. Foundation model = fast, cheap, flexible, less control. With limited resources + short timeline → <b>adopt a foundation model</b> and adapt it.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Little time + little compute → reuse, don't rebuild."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Open-Source vs Closed-Source</span><span class="tag">Q75–Q78</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Open vs Closed — the trade-off</div>
+      <svg viewBox="0 0 560 70">
+      <rect class="b" x="10" y="15" width="255" height="42" rx="6"/><text x="22" y="33" font-size="11">Open (LLaMA): host yourself, customize,</text><text x="22" y="50" font-size="11">full control, more effort/infra</text>
+      <rect class="b" x="295" y="15" width="255" height="42" rx="6"/><text x="307" y="33" font-size="11">Closed (GPT API): easy, managed,</text><text x="307" y="50" font-size="11">fast, less control, data leaves org</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q75</span> Government internal docs.</p>
+      <div class="ans"><b>Answer:</b> Needs customization + deployment control + data privacy → favors <b>open-source</b> (self-hosted, modifiable, data stays internal). Closed = easier but less control and data goes to a vendor.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Control + privacy → open-source, self-hosted."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q76</span> Coding assistant — open vs closed.</p>
+      <div class="ans"><b>Answer:</b> Open = customizable, more infra/effort. Closed API = fast, low effort, less control. If deep customization matters → open; if speed-to-market matters → closed. Justify by priority.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Customize → open; convenience → closed."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q77</span> Institution wants integration control.</p>
+      <div class="ans"><b>Answer:</b> Open-source gives deployment flexibility, customization, and self-maintenance; closed gives less flexibility but easier upkeep. For control over integration → lean open-source.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Want to own the integration → own the model (open)."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q78</span> Finance — strict infrastructure control.</p>
+      <div class="ans"><b>Answer:</b> Strict control + behavior requirements → deploy a model <b>internally (open-source)</b> you can modify and audit, rather than an externally hosted one. Trade speed/ease for control + compliance.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Strict rules → internal, modifiable model."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>GPT and LLaMA</span><span class="tag">Q79–Q80</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q79</span> Choosing a model family.</p>
+      <div class="ans"><b>Answer:</b> <b>GPT</b> = closed, API-based, managed, easy. <b>LLaMA</b> = open-weight, self-hostable, customizable. Factors: customization need, privacy, cost, infra, support, licensing.</div>
+      <div class="trick">🧠 <b>Trick:</b> "GPT = rent (API); LLaMA = own (weights)."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q80</span> Modify a model but also want managed service.</p>
+      <div class="ans"><b>Answer:</b> LLaMA (open) → deep experimentation/modification, you manage infra. GPT (managed) → fast prototyping, no infra. Different workflows: open = flexible but hands-on; managed = quick but limited control.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Experiment → LLaMA; prototype fast → GPT."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Instruction Tuning</span><span class="tag">Q81–Q83</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q81</span> Model predicts text but ignores instructions.</p>
+      <div class="ans"><b>Answer:</b> <b>Instruction tuning</b> = further training on (instruction, good response) pairs so the model learns to <b>follow instructions</b>, not just continue text. Makes it a helpful assistant for interactive use.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Teach it to obey instructions with instruction→answer examples."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q82</span> Want consistent task-following.</p>
+      <div class="ans"><b>Answer:</b> A plain LM predicts likely text, not necessarily what the instruction asks. Instruction tuning trains on many task instructions + correct outputs → reliable adherence to "summarize in 5 bullets" etc.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Plain LM guesses; tuned LM follows."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q83</span> Prompt engineering vs instruction tuning.</p>
+      <div class="ans"><b>Answer:</b> Prompting = no training, quick, but inconsistent for hard tasks. Instruction tuning = upfront training, consistent, scalable. If you have labelled examples and need reliable long-term behavior → <b>instruction tuning</b> pays off.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Prompt = quick fix; tune = permanent fix."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Zero-Shot Prompting</span><span class="tag">Q84–Q85</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q84</span> Classify articles, no examples.</p>
+      <div class="ans"><b>Answer:</b> <b>Zero-shot:</b> give only a clear instruction + the label set, no examples. e.g. "Classify this article as Sports, Business, Technology or Entertainment. Article: …". Clear task + fixed categories = good zero-shot.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Zero-shot = instruction only, zero examples."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q85</span> Classify support messages, instructions only.</p>
+      <div class="ans"><b>Answer:</b> Zero-shot works when categories are clear and the model already knows the concepts. Performance depends on clear wording, well-defined labels, and task difficulty. Ambiguous categories → add examples (few-shot).</div>
+      <div class="trick">🧠 <b>Trick:</b> "Clear task → zero-shot fine; fuzzy task → show examples."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Few-Shot Prompting</span><span class="tag">Q86–Q87</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q86</span> Hard-to-distinguish categories.</p>
+      <div class="ans"><b>Answer:</b> <b>Few-shot:</b> put a few labelled examples in the prompt before the real input, so the model learns the pattern from them. Good <b>example selection</b> (representative, balanced) strongly affects accuracy.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Few-shot = show a few samples, then ask."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q87</span> Inconsistent results → add examples.</p>
+      <div class="ans"><b>Answer:</b> Carefully chosen examples make outputs consistent by demonstrating the exact format/scheme. <b>But</b> poorly chosen or biased examples mislead the model → worse/biased output. Choose clear, correct, diverse examples.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Good examples teach; bad examples mislead."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Chain-of-Thought Prompting</span><span class="tag">Q88–Q89</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q88</span> Multi-step numeric reasoning.</p>
+      <div class="ans"><b>Answer:</b> <b>Chain-of-Thought (CoT)</b> asks the model to show step-by-step reasoning before the answer ("Let's think step by step"). Breaking a hard problem into steps reduces mistakes on multi-step math.</div>
+      <div class="trick">🧠 <b>Trick:</b> "CoT = make it show its working."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q89</span> Explain solution vs give final answer.</p>
+      <div class="ans"><b>Answer:</b> Direct-answer prompt = fast but error-prone on complex logic. CoT = slower but more accurate and explainable. Use CoT when the task needs multi-step reasoning or an explanation.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Complex reasoning → ask for steps (CoT)."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>ReAct Prompting</span><span class="tag">Q90–Q92</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 ReAct loop: Reason → Act (tool) → Observe → repeat</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="arre" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="22" width="90" height="28" rx="6"/><text x="22" y="40" font-size="11">Reason</text>
+      <path d="M102,36 L140,36" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arre)"/>
+      <rect class="b" x="142" y="22" width="110" height="28" rx="6"/><text x="152" y="40" font-size="11">Act (use tool)</text>
+      <path d="M254,36 L292,36" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arre)"/>
+      <rect class="b" x="294" y="22" width="100" height="28" rx="6"/><text x="306" y="40" font-size="11">Observe</text>
+      <path d="M344,52 C300,80 120,80 55,52" stroke="var(--diag)" stroke-width="1.2" fill="none" marker-end="url(#arre)"/>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q90</span> Travel assistant — reason then use a tool.</p>
+      <div class="ans"><b>Answer:</b> <b>ReAct</b> interleaves <b>Reasoning</b> and <b>Actions</b>: the model thinks, calls an external tool, reads the result (observation), thinks again — looping until it can answer. Combines reasoning with real tool/info lookups.</div>
+      <div class="trick">🧠 <b>Trick:</b> "ReAct = Reason + Act, repeat." Think→do→see→think.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q91</span> Shopping assistant — find intent, search, recommend.</p>
+      <div class="ans"><b>Answer:</b> ReAct organizes it as reason (what does user want) → act (search products) → observe (results) → reason → recommend. Useful whenever the task needs external retrieval between reasoning steps.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Reason what to fetch, fetch it, then decide."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q92</span> Needs current info not in model.</p>
+      <div class="ans"><b>Answer:</b> Pure generation would hallucinate/outdate. ReAct lets the agent <b>call an external service</b> for fresh data, then answer → more accurate. Action selection (choosing the right tool/query) is key to a good response.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Don't guess current facts — act to fetch them."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Structured Output Formats</span><span class="tag">Q93–Q95</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q93</span> Recruitment — consistent fields.</p>
+      <div class="ans"><b>Answer:</b> Ask the model to return a <b>fixed schema</b> (e.g. JSON with skills, experience, education, score). Predefined format makes outputs machine-readable and easy to process automatically.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Give it a form (JSON) to fill — not free text."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q94</span> Store LLM output in a database.</p>
+      <div class="ans"><b>Answer:</b> Structured-output prompting fixes the fields/format so every response parses the same way → no breakage when wording changes. Predefined fields + consistent format = reliable database loading.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Same fields every time = DB never breaks."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q95</span> Pass output to downstream software.</p>
+      <div class="ans"><b>Answer:</b> Structured = easy parsing, reliable, integrable; free-text = flexible but unpredictable. When another program consumes the output → <b>prefer structured</b>. Limit: may slightly reduce natural expressiveness.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Machine reads it → structure it."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Model Hub Integration</span><span class="tag">Q96–Q97</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">Q96</span> Experiment with pre-trained models.</p>
+      <div class="ans"><b>Answer:</b> A <b>Model Hub</b> (e.g. Hugging Face) is a central repository of pre-trained models. Steps: <b>search → read model card → download/load → run/fine-tune → evaluate</b>. Avoids training from scratch.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Search → card → load → test." App-store for models.</div>
+    </div>
+    <div class="card"><p><span class="qid">Q97</span> Compare models before deploying.</p>
+      <div class="ans"><b>Answer:</b> Hub lets you locate candidates, read capabilities/licenses via model cards, and load them into your environment for fair comparison. Consider task fit, size, license, performance, community support.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Read the model card before you trust the model."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Inference APIs & Orchestration</span><span class="tag">Q98–Q100</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Inference API flow</div>
+      <svg viewBox="0 0 560 50"><defs><marker id="aria" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="12" width="80" height="26" rx="5"/><text x="20" y="29" font-size="11">app/user</text>
+      <path d="M92,25 L120,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#aria)"/>
+      <rect class="b" x="122" y="12" width="90" height="26" rx="5"/><text x="132" y="29" font-size="11">API gateway</text>
+      <path d="M214,25 L242,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#aria)"/>
+      <rect class="b" x="244" y="12" width="110" height="26" rx="5"/><text x="256" y="29" font-size="11">model (GPU)</text>
+      <path d="M356,25 L384,25" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#aria)"/>
+      <rect class="b" x="386" y="12" width="120" height="26" rx="5"/><text x="398" y="29" font-size="11">response back</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">Q98</span> Tutor via inference API.</p>
+      <div class="ans"><b>Answer:</b> Stages: app sends request → API gateway (auth, format) → model runs inference on server/GPU → generated text returned → app shows it to the student. Model runs remotely, not on device.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Request → API → model → response." (see flow)</div>
+    </div>
+    <div class="card"><p><span class="qid">Q99</span> Coordinate several AI services.</p>
+      <div class="ans"><b>Answer:</b> <b>API orchestration</b> coordinates multiple services (LLM, doc-processing, monitoring) in the right order, passing data between them and handling errors, to produce one final response. Think conductor of services.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Orchestration = conductor coordinating many services."</div>
+    </div>
+    <div class="card"><p><span class="qid">Q100</span> Thousands of requests in breaking news.</p>
+      <div class="ans"><b>Answer:</b> Design for scale: load balancing, request queues, batching, auto-scaling, caching, timeouts, monitoring, and graceful fallback. Architecture = gateway → queue/batch → scalable model workers → monitoring → response, so peaks don't break UX.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Queue + batch + scale + monitor = survive traffic spikes."</div>
+    </div>
+  </div>
+</details>
+
+<!-- ================= UNIT 4 ================= -->
+<div class="unit">UNIT 4 — Adaptation & Deployment (RAG, Fine-Tuning, Serving)</div>
+
+<details class="topic">
+  <summary><span>RAG Architectures</span><span class="tag">Q1–Q12 (U4)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 RAG pipeline (the must-draw diagram for full marks)</div>
+      <svg viewBox="0 0 580 110"><defs><marker id="arrag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <text x="4" y="12" font-size="11" fill="var(--diag)">Ingest (offline):</text>
+      <rect class="b" x="4" y="16" width="70" height="26" rx="5"/><text x="12" y="33" font-size="10">documents</text>
+      <path d="M76,29 L96,29" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="98" y="16" width="60" height="26" rx="5"/><text x="106" y="33" font-size="10">chunk</text>
+      <path d="M160,29 L180,29" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="182" y="16" width="70" height="26" rx="5"/><text x="190" y="33" font-size="10">embed</text>
+      <path d="M254,29 L274,29" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="276" y="16" width="90" height="26" rx="5"/><text x="284" y="33" font-size="10">vector DB</text>
+      <text x="4" y="66" font-size="11" fill="var(--diag)">Answer (online):</text>
+      <rect class="b" x="4" y="70" width="60" height="26" rx="5"/><text x="12" y="87" font-size="10">query</text>
+      <path d="M66,83 L86,83" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="88" y="70" width="90" height="26" rx="5"/><text x="96" y="87" font-size="10">retrieve top-k</text>
+      <path d="M180,83 L200,83" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="202" y="70" width="120" height="26" rx="5"/><text x="210" y="87" font-size="10">prompt + context</text>
+      <path d="M324,83 L344,83" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="346" y="70" width="70" height="26" rx="5"/><text x="354" y="87" font-size="10">LLM</text>
+      <path d="M418,83 L438,83" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arrag)"/>
+      <rect class="b" x="440" y="70" width="120" height="26" rx="5"/><text x="448" y="87" font-size="10">answer + sources</text>
+      <path d="M321,42 L240,68" stroke="var(--diag)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrag)"/>
+      </svg>
+    </div>
+    <p class="scn">Core RAG answer: <b>Ingest</b> (extract → clean → chunk → embed → store in vector DB) · <b>Retrieve</b> (embed query → find top-k similar chunks + metadata filter) · <b>Generate</b> (put retrieved text in the prompt → LLM answers using it + cites sources). RAG grounds answers in real documents → fewer hallucinations, no retraining when data changes.</p>
+    <div class="card"><p><span class="qid">U4-Q1</span> University policy assistant (data changes often).</p>
+      <div class="ans"><b>Answer:</b> Build RAG: ingest policies → chunk → embed → vector DB. On a question: retrieve relevant policy chunks → feed into LLM prompt → answer <b>with citations</b>. Reduces unsupported answers because the model must use retrieved official text; update = re-ingest, no retraining.</div>
+      <div class="trick">🧠 <b>Trick:</b> "RAG = open-book exam: look it up, then answer, cite the page."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q2</span> Legal — reduce unsupported answers.</p>
+      <div class="ans"><b>Answer:</b> Roles: <b>preprocess</b> (clean), <b>chunk</b> (split docs), <b>embed</b> (vectorize), <b>retrieve</b> (find relevant), <b>prompt construction</b> (insert evidence). <b>Citations</b> let staff verify; a <b>fallback</b> ("no evidence found") prevents made-up answers when retrieval is weak.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Ground + cite + fallback = no fabrication."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q3</span> Ingestion pipeline for PDF/DOCX/web.</p>
+      <div class="ans"><b>Answer:</b> <b>Extract</b> text (per format) → <b>clean</b> (remove noise, dedupe) → <b>keep metadata</b> (source, date, headings) → <b>chunk</b> (right size: too big = noisy, too small = loses context) → <b>index/embed</b>. Validate by test queries + checking retrieval quality.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Extract → Clean → Keep metadata → Chunk → Index."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q4</span> Different vocabulary than docs ("payment" vs "transaction").</p>
+      <div class="ans"><b>Answer:</b> Use a good <b>embedding model</b> (ideally domain-tuned) so synonyms map close; tune chunking and similarity metric (cosine). Pick the embedding model by testing on <b>representative queries</b> and measuring retrieval accuracy.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Right embeddings make synonyms match." Test, don't guess.</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q5</span> Vector database for manuals.</p>
+      <div class="ans"><b>Answer:</b> Vector DB stores embeddings + does fast <b>similarity search</b> (ANN). Keep <b>metadata</b> (model, date, component) alongside vectors for <b>filtering</b> and for showing sources. Supports index updates when manuals change. Vectors alone can't filter or cite.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Vector DB = meaning search + metadata filter."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q6</span> Keyword vs vector search.</p>
+      <div class="ans"><b>Answer:</b> <b>Keyword</b> = exact match, great for product codes, misses synonyms. <b>Vector</b> = semantic match, handles paraphrase, can miss exact rare codes. <b>Recommend hybrid</b> (both) since queries mix exact codes and natural language.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Keyword=exact, Vector=meaning → use both (hybrid)."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q7</span> Hybrid retrieval engine.</p>
+      <div class="ans"><b>Answer:</b> Run <b>lexical (keyword)</b> + <b>semantic (vector)</b> retrieval, then <b>merge/rerank</b> results (e.g. score fusion or a reranker) before giving to the LLM. Evaluate with labelled queries: compare answer quality hybrid vs each alone.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Retrieve both ways → merge → rerank → feed LLM."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q8</span> Too many redundant retrieved passages.</p>
+      <div class="ans"><b>Answer:</b> Causes: large top-k, duplicates, weak relevance. Fixes: <b>metadata filters</b>, smaller <b>top-k</b>, <b>reranking</b>, <b>dedup</b>. Better context selection → lower latency/cost + better answers. Measure with retrieval metrics (precision@k, recall).</div>
+      <div class="trick">🧠 <b>Trick:</b> "Less but relevant beats lots but noisy." Rerank + dedup.</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q9</span> GraphRAG for machines/faults/suppliers.</p>
+      <div class="ans"><b>Answer:</b> <b>GraphRAG</b> builds a <b>knowledge graph</b> (entities = machines/faults; edges = relationships) and retrieves over it, so multi-document, relationship questions are answerable. Steps: extract entities/relations → build graph → query graph + docs. Benefit: multi-hop reasoning; challenge: graph construction/maintenance.</div>
+      <div class="trick">🧠 <b>Trick:</b> "GraphRAG = connect the dots (nodes + edges), not just find passages."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q10</span> GraphRAG vs conventional RAG (healthcare).</p>
+      <div class="ans"><b>Answer:</b> Use GraphRAG when answers need <b>relationships across entities / multi-hop</b> questions, which plain vector RAG misses. It models entities + links for broader context. Extra complexity: building, updating, and evaluating the graph.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Relationships across docs → GraphRAG; single-fact lookup → plain RAG."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q11</span> Confidential RAG with verification.</p>
+      <div class="ans"><b>Answer:</b> Workflow: <b>permission-aware retrieval</b> (only docs the user may see) → retrieve → answer with <b>source attribution</b> → validate. If no/conflicting evidence → say so (fallback), don't guess. Add <b>access control + audit logging</b> for a trustworthy, verifiable deployment.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Permission-aware + cite + audit = safe enterprise RAG."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q12</span> Good on simple Qs, bad on multi-doc Qs.</p>
+      <div class="ans"><b>Answer:</b> Diagnose <b>stage by stage</b>: test retrieval quality separately (did it fetch the right chunks?) from generation quality (given right chunks, is the answer right?). Likely causes: chunking too small, weak embeddings, low top-k, or no multi-hop. Fix the failing stage only.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Split the test: retrieval first, then generation. Fix the broken stage."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Model Optimization & Fine-Tuning (PEFT, LoRA, QLoRA, Quantization)</span><span class="tag">Q13–Q21 (U4)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Full fine-tune vs PEFT/LoRA (freeze base, train small adapter)</div>
+      <svg viewBox="0 0 560 80">
+      <rect class="b" x="20" y="20" width="200" height="40" rx="6"/><text x="120" y="44" text-anchor="middle" font-size="11">Full fine-tune: update ALL (heavy)</text>
+      <rect x="300" y="20" width="200" height="40" rx="6" fill="none" stroke="var(--diag)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="400" y="38" text-anchor="middle" font-size="11">frozen base (unchanged)</text>
+      <rect class="b" x="440" y="46" width="55" height="20" rx="4"/><text x="467" y="60" text-anchor="middle" font-size="10">adapter</text>
+      <text x="310" y="60" font-size="11" fill="var(--diag)">PEFT: train tiny part</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q13</span> Adapt LLM to classify support messages.</p>
+      <div class="ans"><b>Answer:</b> <b>Fine-tuning</b> = train a pre-trained model on your labelled data so it specializes. Workflow: prepare/clean labelled data → split train/validation → train → evaluate on unseen messages. Check it beats a prompted general model (compare accuracy) before adopting.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Fine-tune = teach a smart model your specific job."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q14</span> Full fine-tuning vs PEFT.</p>
+      <div class="ans"><b>Answer:</b> <b>Full</b> = update all parameters (high memory/time/storage, max flexibility). <b>PEFT</b> = update a small added set (adapters/LoRA) → much less memory/time/storage, easy to swap. For tight resources → <b>PEFT</b>; still validate task accuracy vs baseline.</div>
+      <div class="trick">🧠 <b>Trick:</b> "PEFT = train a few knobs, not the whole brain."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q15</span> Adapters vs IA³ vs Compacter.</p>
+      <div class="ans"><b>Answer:</b> All are PEFT (add/tune few parameters, freeze base). <b>Adapters</b> = small layers inserted; <b>IA³</b> = scales activations with tiny learned vectors (very few params); <b>Compacter</b> = compact low-rank adapter variant. Choose by param count, memory, task accuracy, library support. Compare fairly: same data, same base, same eval.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Adapter (layers) · IA³ (scale vectors) · Compacter (compact adapter) — all freeze the base."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q16</span> One base, many business units.</p>
+      <div class="ans"><b>Answer:</b> Use <b>adapter-based fine-tuning</b>: one shared frozen base + a small adapter per unit. Train each adapter on its data; load the right adapter at request time. Advantage: tiny storage per unit, easy management. Limit: adapters must be selected/maintained, slight per-task overhead.</div>
+      <div class="trick">🧠 <b>Trick:</b> "One base, swap adapters per team." Like lenses on one camera.</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q17</span> QLoRA on limited GPU.</p>
+      <div class="ans"><b>Answer:</b> <b>QLoRA</b> = load the base model in <b>low-bit (4-bit) quantized</b> form (small memory) + train <b>LoRA</b> low-rank adapters on top. Base stays frozen & quantized → fits small GPUs. Configure rank, bits; evaluate adapted model on real tasks before deployment.</div>
+      <div class="trick">🧠 <b>Trick:</b> "QLoRA = Quantize the base + LoRA adapters = big model on small GPU."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q18</span> PEFT uses less memory — but accuracy?</p>
+      <div class="ans"><b>Answer:</b> Trade-off: PEFT/QLoRA save memory/cost but may slightly lose accuracy. <b>Experiment:</b> compare adapted vs full fine-tune on the same test set; report <b>accuracy, training cost, memory, latency</b>. Decide if the small accuracy drop is acceptable for the resource savings.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Cheaper but check the accuracy tax." Measure both.</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q19</span> Quantization for mobile.</p>
+      <div class="ans"><b>Answer:</b> <b>Quantization</b> stores weights at lower precision (FP32→INT8/4-bit) → smaller model, less memory bandwidth, faster inference. May slightly reduce output quality; needs hardware that supports the low precision. Validate on representative prompts before release.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Quantize = fewer bits = smaller + faster (watch quality)."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q20</span> Original precision vs quantized.</p>
+      <div class="ans"><b>Answer:</b> Trade-off: quantized = cheaper memory/throughput/latency but possible accuracy loss. Compare both with <b>task-specific metrics</b> on representative prompts; set an acceptable <b>quality threshold</b> and pick the smallest model that still passes it.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Shrink until quality drops below your line — then stop."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q21</span> Model compression under memory budget.</p>
+      <div class="ans"><b>Answer:</b> Compression (quantization, pruning, distillation) cuts memory + speeds responses. Watch for compatibility, numerical degradation, changed behavior. Test plan: measure <b>quality, latency, throughput, resource use</b> under realistic load before deploying.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Compress → then benchmark quality + speed under real load."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Production Infrastructure & LLM Serving</span><span class="tag">Q22–Q27 (U4)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 LLM serving architecture</div>
+      <svg viewBox="0 0 560 55"><defs><marker id="arsv" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="4" y="14" width="70" height="26" rx="5"/><text x="12" y="31" font-size="10">requests</text>
+      <path d="M76,27 L96,27" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsv)"/>
+      <rect class="b" x="98" y="14" width="70" height="26" rx="5"/><text x="108" y="31" font-size="10">queue</text>
+      <path d="M170,27 L190,27" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsv)"/>
+      <rect class="b" x="192" y="14" width="70" height="26" rx="5"/><text x="202" y="31" font-size="10">batch</text>
+      <path d="M264,27 L284,27" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsv)"/>
+      <rect class="b" x="286" y="14" width="110" height="26" rx="5"/><text x="296" y="31" font-size="10">GPU model workers</text>
+      <path d="M398,27 L418,27" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsv)"/>
+      <rect class="b" x="420" y="14" width="90" height="26" rx="5"/><text x="430" y="31" font-size="10">response</text>
+      <text x="200" y="52" font-size="10" fill="var(--diag)">+ autoscaling &amp; monitoring around it</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q22</span> Student assistant, exam-time spikes.</p>
+      <div class="ans"><b>Answer:</b> Components: request intake → <b>queue</b> → <b>batching</b> → model workers on GPU → response; plus load balancer, autoscaler, monitoring. For spikes: queue management, horizontal <b>scaling</b>, resource monitoring. Monitor latency, throughput, error rate, availability during peaks.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Queue + batch + autoscale + monitor."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q23</span> High latency + GPU memory.</p>
+      <div class="ans"><b>Answer:</b> Factors: long prompts, concurrency, big model, inefficient batching. Find the bottleneck by measuring per-stage: compute vs memory vs queueing vs app overhead. Fixes: quantization, better batching, caching, more/faster GPUs. Re-measure latency/throughput to verify the gain.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Measure to find the bottleneck, then fix that one."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q24</span> Self-host vs managed inference.</p>
+      <div class="ans"><b>Answer:</b> <b>Self-host</b> = control, data stays in-house, but infra/maintenance cost. <b>Managed</b> = easy scaling, low maintenance, but less control + data leaves org. For sensitive internal data with variable usage → weigh governance vs cost; if privacy/control critical → self-host, else managed for flexibility.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Sensitive + control → self-host; convenience + scale → managed."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q25</span> Many concurrent requests, fixed budget.</p>
+      <div class="ans"><b>Answer:</b> <b>Batching</b> (process requests together) + <b>scheduling</b> + resource allocation raise throughput. Trade-off: batching can increase individual latency. Add overload safeguards: queue limits, backpressure, timeouts, monitoring — never silently drop or truncate responses.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Batch for throughput — but guard one user's latency."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q26</span> Slower with long prompts + more users.</p>
+      <div class="ans"><b>Answer:</b> Longer context = more memory + compute per token; more users = contention. Strategy: context management (trim/summarize/retrieve instead of huge prompts), workload limits, batching, scaling. Benchmark under realistic traffic to confirm improvements.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Long context + crowd = slow → shorten context, scale out."</div>
+    </div>
+    <div class="card"><p><span class="qid">U4-Q27</span> No consistent benchmark before release.</p>
+      <div class="ans"><b>Answer:</b> Build an evaluation plan with <b>representative prompts + realistic workload</b>; measure <b>quality, latency, throughput, error rate, resource use</b> for old vs new version. Document results and make them the <b>release gate</b> (ship only if faster AND accurate enough).</div>
+      <div class="trick">🧠 <b>Trick:</b> "No benchmark = no release. Measure quality + speed first."</div>
+    </div>
+  </div>
+</details>
+
+<!-- ================= UNIT 5 ================= -->
+<div class="unit">UNIT 5 — Multimodal & Agentic AI Systems</div>
+
+<details class="topic">
+  <summary><span>Agentic AI & Autonomous Agents</span><span class="tag">Q28–Q32 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Agent loop: Goal → Plan → Act (tool) → Observe → repeat → Done</div>
+      <svg viewBox="0 0 560 75"><defs><marker id="arag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="25" width="70" height="26" rx="6"/><text x="22" y="42" font-size="10">Goal/Plan</text>
+      <path d="M82,38 L112,38" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arag)"/>
+      <rect class="b" x="114" y="25" width="90" height="26" rx="6"/><text x="124" y="42" font-size="10">Act (tools)</text>
+      <path d="M206,38 L236,38" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arag)"/>
+      <rect class="b" x="238" y="25" width="90" height="26" rx="6"/><text x="250" y="42" font-size="10">Observe</text>
+      <path d="M330,38 L360,38" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arag)"/>
+      <rect class="b" x="362" y="25" width="100" height="26" rx="6"/><text x="372" y="42" font-size="10">Evaluate/Done</text>
+      <path d="M284,52 C250,74 150,74 60,52" stroke="var(--diag)" stroke-width="1.2" fill="none" marker-end="url(#arag)"/>
+      <text x="150" y="70" font-size="10" fill="var(--diag)">not done → loop</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q28</span> Student assistant doing multi-step tasks.</p>
+      <div class="ans"><b>Answer:</b> <b>Agentic AI</b> = an LLM that <b>plans, chooses actions, uses tools, and checks results</b> in a loop, not a single reply. Workflow: understand goal → plan steps → call tools (check rules, fetch forms) → observe → decide next → finish. Add <b>human confirmation</b> before consequential actions.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Agent = Plan → Act → Observe → repeat." (vs one-shot chatbot)</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q29</span> IT help-desk agent that revises its plan.</p>
+      <div class="ans"><b>Answer:</b> Roles: <b>goal</b> (fix issue), <b>planning</b> (steps), <b>tools</b> (run checks, read docs), <b>observations</b> (results), <b>feedback</b> (revise plan). Agent decides: continue, ask user for clarification, or escalate to a human when stuck/risky.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Observe result → re-plan. Stuck → ask or escalate."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q30</span> Chatbot vs agentic system.</p>
+      <div class="ans"><b>Answer:</b> Chatbot = one prompt → one answer. Agent = multi-step, uses external info + verification. <b>Benefits:</b> handles complex tasks. <b>Costs:</b> more complexity, latency, and risk from autonomy. Justify agents only when tasks truly need planning + tools.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Simple Q → chatbot; multi-step task → agent."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q31</span> Agent with email/calendar/docs access — controls.</p>
+      <div class="ans"><b>Answer:</b> Controls: <b>least-privilege</b> access (only what's needed), <b>confirmation</b> for consequential actions, <b>action logs</b>, and <b>stopping conditions</b>. On tool failure/unexpected result: stop, retry safely, or escalate. Keeps actions inside goals + permissions.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Least-privilege + confirm + log + stop-rule."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q32</span> Travel-planning agent with changing info.</p>
+      <div class="ans"><b>Answer:</b> Coordinate plan → use tools (search transport, hotels) → observe → refine iteratively. On conflicting/missing info: re-query, flag uncertainty, or ask the user. Before a final recommendation/booking: verify details + get user confirmation.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Plan, fetch, refine; confirm before booking."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Multi-Agent Systems & Orchestration</span><span class="tag">Q33–Q37 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Multi-agent: planner coordinates specialist agents + reviewer</div>
+      <svg viewBox="0 0 560 90"><defs><marker id="arma" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="220" y="6" width="110" height="24" rx="6"/><text x="232" y="22" font-size="10">Planner / Orchestr.</text>
+      <path d="M250,30 L120,52" stroke="var(--diag)" stroke-width="1.3" marker-end="url(#arma)"/>
+      <path d="M275,30 L275,52" stroke="var(--diag)" stroke-width="1.3" marker-end="url(#arma)"/>
+      <path d="M300,30 L430,52" stroke="var(--diag)" stroke-width="1.3" marker-end="url(#arma)"/>
+      <rect class="b" x="60" y="54" width="110" height="24" rx="6"/><text x="70" y="70" font-size="10">Retrieval agent</text>
+      <rect class="b" x="220" y="54" width="110" height="24" rx="6"/><text x="232" y="70" font-size="10">Analysis agent</text>
+      <rect class="b" x="390" y="54" width="110" height="24" rx="6"/><text x="408" y="70" font-size="10">Reviewer agent</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q33</span> Agents: search, summarize, verify, report.</p>
+      <div class="ans"><b>Answer:</b> Give each agent a <b>role</b> + instructions; pass intermediate results along the chain; an <b>orchestrator</b> coordinates. Handle missing references / contradictions / agent failure with retries, fallback, or escalation to a reviewer/human.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Each agent one role; orchestrator passes the baton."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q34</span> Planner/retrieval/analysis/reviewer orchestration.</p>
+      <div class="ans"><b>Answer:</b> Orchestration manages <b>shared state</b>, <b>task dependencies</b>, <b>handoffs</b>, <b>error handling</b>, and <b>review criteria</b>. Add a <b>stopping rule</b> (e.g. reviewer approves, or max steps) to prevent endless repeated work.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Shared state + handoffs + stop rule = clean orchestration."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q35</span> Agents loop and waste tokens.</p>
+      <div class="ans"><b>Answer:</b> Causes: unclear roles, no stopping rule, overlapping tasks, waiting on missing info. Fixes: clear <b>task decomposition</b> + <b>role definition</b>, <b>shared state</b>, <b>stopping criteria</b>, <b>timeouts</b>, <b>execution limits</b>. Measure token cost + output quality before/after to confirm savings.</div>
+      <div class="trick">🧠 <b>Trick:</b> "No stop rule = infinite loop = burned tokens. Add limits."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q36</span> One agent + tools vs multi-agent.</p>
+      <div class="ans"><b>Answer:</b> <b>Single agent</b> = simpler, less coordination, easier to observe. <b>Multi-agent</b> = specialized, scalable, but more coordination overhead + harder to debug. Multi-agent helps when roles are clearly distinct. For collect→analyze→review, a small multi-agent (or single agent with clear phases) is fine — justify by complexity.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Specialize only when roles are truly different."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q37</span> Refund-issuing agent — prevent misuse.</p>
+      <div class="ans"><b>Answer:</b> Add <b>approval steps</b> for financial actions, <b>role-based permissions</b>, <b>audit logs</b>, and <b>human oversight</b>. Agent must verify policy + customer eligibility before acting. Controls to detect, stop, and review incorrect actions (limits, alerts, rollback).</div>
+      <div class="trick">🧠 <b>Trick:</b> "Money action = check eligibility + human approve + log."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Multimodal AI, VLMs & Multimodal Transformers</span><span class="tag">Q38–Q43 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 VLM: image + text → fuse → answer</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="arvl" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="8" width="90" height="22" rx="5"/><text x="20" y="23" font-size="10">image → vis. enc</text>
+      <rect class="b" x="10" y="40" width="90" height="22" rx="5"/><text x="20" y="55" font-size="10">text → text enc</text>
+      <path d="M102,19 L150,32" stroke="var(--diag)" stroke-width="1.3" marker-end="url(#arvl)"/>
+      <path d="M102,51 L150,38" stroke="var(--diag)" stroke-width="1.3" marker-end="url(#arvl)"/>
+      <rect class="b" x="152" y="22" width="130" height="26" rx="5"/><text x="162" y="39" font-size="10">fuse (cross-attention)</text>
+      <path d="M284,35 L322,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arvl)"/>
+      <rect class="b" x="324" y="22" width="110" height="26" rx="5"/><text x="334" y="39" font-size="10">answer</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q38</span> Crop photo + text symptoms.</p>
+      <div class="ans"><b>Answer:</b> A <b>VLM</b> encodes image + text into a shared space and combines them to answer. Pipeline: image→visual encoder, text→text encoder → fuse → generate answer. When evidence is weak, it should <b>express uncertainty</b> / ask for a clearer image rather than guess.</div>
+      <div class="trick">🧠 <b>Trick:</b> "VLM = sees + reads together." Fuse image + text → answer.</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q39</span> Equipment images + maintenance logs.</p>
+      <div class="ans"><b>Answer:</b> A <b>multimodal Transformer</b> represents each modality and links them via <b>cross-modal attention</b>, aligning visual features with text. Challenges: poor image quality, inconsistent text, little labelled data.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Align image features with text via cross-attention."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q40</span> Answer about diagrams in lecture notes.</p>
+      <div class="ans"><b>Answer:</b> VLM can read labels/arrows/tables in images; text-only LLM cannot see them. Stages: encode image + question → ground answer in image regions. Challenges: resolution, layout. Test by checking answers truly match the diagram (grounding), not guessed.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Text-LLM is blind to images; VLM can look."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q41</span> Camera images + incident reports.</p>
+      <div class="ans"><b>Answer:</b> Pipeline: visual features + text representations → <b>cross-modal fusion</b> → classify incident + give supporting evidence. On image-vs-text disagreement: flag conflict, lower confidence. For high-impact cases → human review + proper evaluation.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Fuse both; if they disagree, flag + human-check."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q42</span> Text-only LLM vs multimodal Transformer.</p>
+      <div class="ans"><b>Answer:</b> Text-only = text input, cheaper, no vision. Multimodal = image+text, needs more data/compute, handles visual questions. For image + question tasks → <b>multimodal</b>; expect extra data + testing. Justify by whether images are essential.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Need to see pictures → multimodal (costs more)."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q43</span> Confident descriptions of unclear/absent objects.</p>
+      <div class="ans"><b>Answer:</b> <b>Multimodal hallucination</b> — visual input doesn't guarantee correct output. Mitigate with grounding (tie claims to image regions), uncertainty handling, evaluation, and user feedback. Agent should <b>abstain or ask for a clearer image</b> when unsure.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Seeing ≠ knowing — ground it, or abstain."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Long-Context Models & Context Management</span><span class="tag">Q44–Q47 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="card"><p><span class="qid">U5-Q44</span> Legal assistant, hundreds of pages.</p>
+      <div class="ans"><b>Answer:</b> Challenges: cost + "lost in the middle" (key facts overlooked) with huge context. Strategy: <b>retrieve</b> only relevant parts (RAG), <b>chunk</b>, <b>summarize</b>, and include <b>source references</b> — don't send everything every time.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Don't dump all pages — retrieve + summarize the relevant bits."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q45</span> Good on short, misses details when long.</p>
+      <div class="ans"><b>Answer:</b> Context crowded with irrelevant text → key facts hard to find. Fix with <b>summarization</b>, <b>retrieval</b>, <b>prioritization</b>, and <b>context-window budgeting</b> (keep only what matters). Evaluate recall/relevance/quality before and after.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Less noise in context = better recall."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q46</span> Long conversation without sending full history.</p>
+      <div class="ans"><b>Answer:</b> Compare: <b>full history</b> (accurate, expensive), <b>summaries</b> (cheap, may drift/outdate), <b>retrieve selected past</b> (relevant, needs store). Strategy: keep key preferences/decisions as summaries + retrieve specifics; periodically update/verify stored context to avoid stale info.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Summarize + retrieve, not resend everything. Keep summaries fresh."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q47</span> Large context window vs retrieval.</p>
+      <div class="ans"><b>Answer:</b> Big window = covers more but costly, slower, and can still miss buried facts. Retrieval = sends only relevant, cheaper, maintainable, but depends on retrieval quality. A bigger window ≠ better answers. For a large knowledge base → <b>retrieval (RAG)</b>, optionally with a moderate window.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Bigger window isn't smarter — retrieve the right bits."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>LLM Evaluation & Small Language Models (SLMs)</span><span class="tag">Q48–Q53 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 SLM routing: cheap model first, escalate hard cases to LLM</div>
+      <svg viewBox="0 0 560 70"><defs><marker id="arsl" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" class="ac"/></marker></defs>
+      <rect class="b" x="10" y="22" width="70" height="26" rx="5"/><text x="20" y="39" font-size="10">request</text>
+      <path d="M82,35 L110,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsl)"/>
+      <rect class="b" x="112" y="22" width="70" height="26" rx="5"/><text x="124" y="39" font-size="10">SLM</text>
+      <path d="M184,35 L220,35" stroke="var(--diag)" stroke-width="1.5" marker-end="url(#arsl)"/>
+      <text x="190" y="20" font-size="10" fill="var(--diag)">confident?</text>
+      <rect class="b" x="222" y="6" width="120" height="22" rx="5"/><text x="232" y="21" font-size="10">yes → answer</text>
+      <rect class="b" x="222" y="42" width="160" height="22" rx="5"/><text x="232" y="57" font-size="10">no → escalate to LLM</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q48</span> Evaluate an LLM tutor before release.</p>
+      <div class="ans"><b>Answer:</b> Methodology: build a <b>representative test set</b> across subjects/levels; measure <b>factual correctness, relevance, instruction-following, clarity</b>; combine automated metrics + human assessment; categorize failures. Keep evaluating <b>after deployment</b> (new inputs appear).</div>
+      <div class="trick">🧠 <b>Trick:</b> "Test set + metrics + humans; keep testing after launch."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q49</span> High satisfaction but unsupported info.</p>
+      <div class="ans"><b>Answer:</b> One metric hides problems. Use <b>multi-dimensional</b> eval: answer quality, <b>factual grounding</b>, safety, robustness, consistency. Automated metrics scale; human review catches nuance — use both together.</div>
+      <div class="trick">🧠 <b>Trick:</b> "One score lies — measure many dimensions."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q50</span> Compare two LLMs for summarization.</p>
+      <div class="ans"><b>Answer:</b> Build a representative test set; define criteria (keep key facts, no additions, concise). Because output varies between runs, use fixed settings / multiple runs / averaged scores for fair comparison. Report quantitative scores + qualitative error analysis.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Same test set, fair settings, numbers + error analysis."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q51</span> SLM on local limited hardware.</p>
+      <div class="ans"><b>Answer:</b> <b>SLM</b> = smaller model → low latency, low resource, better privacy (runs local), easy maintenance, but lower capability. Test it on real tasks to check quality meets the bar. Escalate to a larger model for complex cases it can't handle.</div>
+      <div class="trick">🧠 <b>Trick:</b> "SLM = small, fast, private — but weaker. Escalate hard cases."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q52</span> Fast cheap classification + escalate complex.</p>
+      <div class="ans"><b>Answer:</b> <b>Routing strategy:</b> SLM handles routine requests; if <b>confidence</b> is low or task type is complex → <b>fallback to larger LLM</b>. Use confidence thresholds + task categories + fallback rules. Evaluate for both cost and error rate.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Small model first, big model on demand." (see routing diagram)</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q53</span> "Smaller is always cheaper" claim.</p>
+      <div class="ans"><b>Answer:</b> Not always — wrong outputs cause rework + bad decisions (hidden cost). Consider task complexity, accuracy, latency, constraints, energy, and <b>cost of errors</b>. Run a controlled SLM-vs-LLM comparison; decide by <b>measured requirements</b>, not model size.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Cheap model + costly mistakes isn't cheap. Measure error cost."</div>
+    </div>
+  </div>
+</details>
+
+<details class="topic">
+  <summary><span>Responsible AI, Secure AI, Safety & Governance</span><span class="tag">Q54–Q60 (U5)</span></summary>
+  <div class="topic-body">
+    <div class="diagram"><div class="cap">📊 Layered safety/security defenses</div>
+      <svg viewBox="0 0 560 60">
+      <rect class="b" x="10" y="15" width="128" height="30" rx="6"/><text x="20" y="34" font-size="10">access control</text>
+      <rect class="b" x="148" y="15" width="128" height="30" rx="6"/><text x="158" y="34" font-size="10">input/output checks</text>
+      <rect class="b" x="286" y="15" width="128" height="30" rx="6"/><text x="296" y="34" font-size="10">monitoring + logs</text>
+      <rect class="b" x="424" y="15" width="128" height="30" rx="6"/><text x="434" y="34" font-size="10">human oversight</text>
+      </svg>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q54</span> GenAI in recruitment — Responsible AI.</p>
+      <div class="ans"><b>Answer:</b> Concerns: <b>bias/fairness, transparency, privacy, accountability, human oversight</b>. Safeguards: test for disparate error rates across groups, explain the system's role, keep humans making final decisions. Don't rely blindly on generated recommendations.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Fair · Transparent · Private · Accountable · Human-in-loop."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q55</span> Chatbot gives harmful responses.</p>
+      <div class="ans"><b>Answer:</b> Safety plan: <b>adversarial/red-team testing</b>, <b>policy controls</b> (filters), <b>monitoring</b>, <b>incident handling</b>, and <b>ongoing review</b>. Document + investigate harmful outputs. Re-check safety on every model update before release.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Red-team → filter → monitor → fix → recheck."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q56</span> Assistant may expose confidential docs.</p>
+      <div class="ans"><b>Answer:</b> Risks across auth, retrieval permissions, prompt building, responses, logging. Controls: <b>least-privilege</b> + <b>permission-aware retrieval</b> (user only sees allowed docs), <b>data minimization</b>, <b>audit trails</b>. Test that one user's query can't reveal another user's restricted data.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Permission-aware retrieval = never fetch what the user can't see."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q57</span> Prompt injection via retrieved document.</p>
+      <div class="ans"><b>Answer:</b> <b>Prompt injection</b> = malicious instructions hidden in data trick the model. Defenses (layered): <b>separate trusted instructions from data</b>, input/retrieval checks, limited tool permissions, output validation. Treat retrieved docs as <b>data, not instructions</b>. Test with injection attacks.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Retrieved text = data, NOT orders. Separate + validate."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q58</span> No governance rules for GenAI.</p>
+      <div class="ans"><b>Answer:</b> <b>AI governance framework</b>: define responsibilities, acceptable use, risk assessment, auditability, incident response. Govern model selection, data access, human review, monitoring. Review the framework as apps/risks evolve.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Governance = rules for who/what/how + regular review."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q59</span> Claim the system is trustworthy.</p>
+      <div class="ans"><b>Answer:</b> Collect evidence on <b>reliability, safety, security, privacy, fairness, transparency, human oversight</b>. Document testing results, known limitations, and incident-response procedures. Deploy only if it meets predefined readiness criteria.</div>
+      <div class="trick">🧠 <b>Trick:</b> "Trustworthy = evidence across all 7 pillars + documented limits."</div>
+    </div>
+    <div class="card"><p><span class="qid">U5-Q60</span> Multimodal agent (image + retrieve + act) risks.</p>
+      <div class="ans"><b>Answer:</b> Combined risks: wrong image interpretation, unauthorized retrieval, unsafe tool action. Governance: <b>least-privilege</b>, validation, monitoring, <b>human approval</b> for risky actions, adversarial testing. Log, investigate, and learn from every incident.</div>
+      <div class="trick">🧠 <b>Trick:</b> "More powers = more guards: least-privilege + approve + log."</div>
+    </div>
+  </div>
+</details>
+
+<footer>
+  AIML4002 — Introduction to Large Language Models · 160 answers · simple words + tricks + diagrams.<br>
+  Tip: in the exam, redraw the boxed diagram for the topic — labelled boxes + arrows usually earn the full diagram marks.
+</footer>
+</div>
+
+<script>
+// Full question text, keyed by the qid shown on each card.
+const QDATA = {"Q1": "A mobile keyboard application wants to provide intelligent next-word suggestions while users type messages. The system must estimate which words are likely to follow the sequence already entered by the user. Explain how a language model can be applied to this application and describe how contextual information can influence the probability assigned to possible next words.", "Q2": "An online writing assistant generates several possible continuations for a sentence, but some generated sequences sound grammatically unnatural even though individual words are common. Explain how language modeling can help the system evaluate complete word sequences rather than considering words independently. Discuss how sequence probability can improve the quality of generated text.", "Q3": "A voice-based smart assistant receives the partial command, “Set an alarm for…” and needs to predict the most likely continuation based on language patterns learned from previous text. Explain how a language model could estimate the likelihood of different continuations and discuss the importance of context when selecting the next word.", "Q4": "An educational platform wants to automatically generate practice sentences for students learning English. The generated sentences should follow natural language patterns instead of randomly combining words from the vocabulary. Explain how a language model can support this requirement and analyze how the probability of different word sequences can be used to identify more natural sentences.", "Q5": "A small newspaper wants to develop a lightweight system that predicts the next word in headlines using a limited historical collection of articles. The organization cannot use a large neural language model and decides to begin with a statistical approach based on word sequences. Explain how an n-gram statistical language model could be designed for this application and discuss how the selected context size affects prediction.", "Q6": "A search engine uses a statistical language model to rank possible query completions. When users enter short queries such as “best places to…”, several possible words can follow with different probabilities. Analyze how an n-gram model can estimate these probabilities and discuss the advantages and limitations of using a fixed-size historical context.", "Q7": "A university wants to develop an autocomplete system for frequently used academic phrases without requiring a large neural network. The available training data contains historical examination questions and research documents. Explain how statistical language modeling could be used to learn common word-sequence patterns and generate likely continuations for partially entered text.", "Q8": "A multilingual typing application performs well for common sentences but produces poor predictions when users enter uncommon combinations of words. The developers discover that the statistical model depends strongly on word-sequence frequencies in the training corpus. Analyze why frequency-based statistical modeling may struggle with uncommon sequences and suggest an appropriate strategy for improving its reliability.", "Q9": "A social-media analytics system receives posts containing hashtags such as #GenerativeAI, usernames, URLs, emojis and abbreviations. A simple tokenizer treats many of these expressions incorrectly and creates inconsistent tokens. Explain how an advanced tokenization strategy could process such content more effectively and discuss why token boundaries are important for downstream NLP tasks.", "Q10": "An AI coding assistant receives programming-related text containing variable names such as customerTransactionHistory and technical terms that are not present in its original vocabulary. Analyze how an advanced tokenizer can divide unfamiliar terms into meaningful smaller units and explain why this approach can improve the system's ability to process previously unseen expressions.", "Q11": "A customer-support chatbot is deployed internationally and receives messages containing contractions, punctuation, product codes and mixed-language expressions. The existing tokenizer produces inconsistent representations for similar messages. Explain how the text-tokenization stage could be redesigned to provide more reliable token sequences for subsequent NLP processing.", "Q12": "An online shopping platform frequently introduces new product names and model numbers that were not present when its NLP model was trained. The system must still process these terms without continuously expanding its vocabulary. Analyze how subword-oriented tokenization can help address this problem and discuss the trade-off between vocabulary size and sequence length.", "Q13": "A recommendation platform needs to understand whether words such as “excellent,” “outstanding,” “poor,” and “unsatisfactory” have related meanings when analyzing customer reviews. Explain how word representation can convert textual units into numerical representations and discuss how semantic similarity between representations can benefit the recommendation system.", "Q14": "A news classification system treats the word “bank” in a financial article and “bank” in a river-related article identically. The developers want the representation system to support better contextual understanding. Analyze the limitations of a basic word representation approach in this situation and explain why richer representations may be required.", "Q15": "An agriculture application processes reports containing domain-specific terms such as “crop yield,” “soil moisture,” “irrigation,” and “pest infestation.” Many of these terms have relationships that are useful for downstream prediction. Explain how numerical word representations could capture useful relationships among such terms and support an NLP-based agricultural analytics system.", "Q16": "An online education platform wants to compare student questions that use different vocabulary but refer to similar concepts. For example, students may use “exam preparation,” “test revision,” or “study for assessment.” Analyze how suitable word representations could help identify semantic similarity between these expressions and improve automated question grouping.", "Q17": "A weather-information chatbot uses a statistical language model trained on historical weather reports. During winter, users begin asking questions containing combinations of words that were absent from the original corpus. Explain how smoothing can prevent the statistical model from completely rejecting such unseen combinations and discuss its importance in this application.", "Q18": "A financial news prediction system assigns zero probability to a newly emerging phrase because that exact sequence never appeared in its training collection. The phrase is nevertheless linguistically valid and relevant to current events. Analyze why this occurs in a statistical language model and explain how smoothing can redistribute probability so that unseen events can still be considered.", "Q19": "A language-learning application is trained using a relatively small collection of sentences. When students submit unusual but grammatically valid sentences, the statistical model often assigns extremely small probabilities. Explain why data sparsity can create this problem and discuss how smoothing can make the model more robust.", "Q20": "An organization compares two statistical language models trained on different-sized corpora. The model trained on the smaller corpus produces many zero-frequency combinations, while the larger model produces fewer. Analyze the relationship between corpus size, vocabulary coverage and smoothing requirements in these two systems.", "Q21": "An online recruitment platform processes job descriptions to identify meaningful groups such as “machine learning engineer,” “data science team,” and “cloud computing skills.” The organization wants to identify these groups before performing further analysis. Explain how chunking can be incorporated into the NLP pipeline and describe how it can help extract meaningful phrases from job descriptions.", "Q22": "A news-monitoring system needs to identify phrases representing organizations, locations and technical concepts from continuously arriving articles. Instead of processing individual words independently, the system first groups related words into chunks. Analyze how chunking can improve the representation of meaningful phrases and discuss its usefulness for downstream information extraction.", "Q23": "A healthcare information system receives clinical text containing phrases such as “high blood pressure,” “chest discomfort,” and “daily physical activity.” The system needs to identify meaningful groups of words before classification. Explain how a chunking strategy could support this task and discuss why grouping related tokens may be more informative than processing each word separately.", "Q24": "A travel website wants to extract meaningful phrases from customer reviews, including “beautiful mountain location,” “affordable hotel room,” and “excellent service.” Analyze how chunking could be used before sentiment or recommendation analysis and discuss how incorrect chunk boundaries could affect the final results.", "Q25": "An e-commerce company wants to automatically classify customer reviews into categories such as product quality, delivery, pricing and customer service. Raw reviews contain spelling variations, punctuation and informal language. Design an end-to-end NLP pipeline for this application, beginning with raw customer text and ending with a suitable classification output.", "Q26": "A government department receives thousands of citizen complaints through an online portal. The department wants to automatically organize complaints according to subject and urgency. Analyze the major stages required in an end-to-end NLP pipeline and explain how errors at an early processing stage can influence later classification results.", "Q27": "A university plans to build an NLP system that automatically analyzes student feedback collected at the end of every semester. The feedback includes short comments, long descriptions and informal expressions. Design a suitable pipeline covering text preparation, representation, linguistic processing and final analysis, and explain the purpose of each major stage.", "Q28": "A media organization receives news articles from multiple sources with different writing styles and formatting conventions. Before applying downstream NLP models, the organization needs a standardized processing architecture. Analyze how an end-to-end NLP pipeline can reduce inconsistencies and discuss how tokenization, representation and linguistic processing should work together.", "Q29": "A smart-city platform collects citizen messages about traffic congestion, road damage and public transport problems. The messages contain abbreviations, spelling errors and different ways of describing the same issue. Analyze how tokenization, word representation, chunking and language modeling can be combined to create a useful NLP processing system for the platform.", "Q30": "A startup wants to build an NLP system for analyzing rapidly changing social-media trends. The available corpus is relatively small, while users frequently introduce new expressions and hashtags. Evaluate the suitability of different text-processing strategies involving tokenization, representation and smoothing, and recommend a combination that would provide robust performance.", "Q31": "An online examination platform receives student answers written in natural language and wants to automatically identify important phrases before evaluating them. Analyze how an NLP pipeline could use tokenization, word representation and chunking to transform the answers into useful representations for subsequent processing.", "Q32": "A financial organization wants to build a lightweight text-analysis system using a statistical language model instead of a large neural model. The system must process financial reports containing both common and newly emerging terminology. Evaluate the challenges associated with statistical modeling, vocabulary coverage and unseen sequences, and propose a suitable processing strategy.", "Q33": "A multilingual customer-support platform receives text from users using formal sentences, abbreviations and mixed terminology. The same customer problem can be expressed using several different phrases. Analyze how an end-to-end NLP pipeline can normalize and represent this information before performing intent analysis.", "Q34": "A startup is selecting an NLP architecture for a rapidly growing online review platform. The system must handle new vocabulary, meaningful phrases and sparse word combinations while maintaining efficient processing. Evaluate the importance of advanced tokenization, word representation, smoothing and chunking in the proposed pipeline and justify the role of each component.", "Q35": "An email application wants to predict the next word based on a fixed number of preceding words. The development team considers a feed-forward neural language model because of its relatively straightforward architecture. Explain how such a model could be used for next-word prediction and analyze how the fixed context window affects its ability to model longer sentences.", "Q36": "An online typing assistant uses a feed-forward language model that considers only the previous three words when predicting the next word. Users report that the predictions become less accurate when the meaning depends on information appearing much earlier in the sentence. Analyze the reason for this limitation and explain how sequential architectures can address it.", "Q37": "A small educational application has limited computational resources but needs a neural model for predicting likely word continuations in short sentences. The developers are considering a feed-forward language model before moving to more complex architectures. Explain the factors that make a feed-forward approach attractive for this setting and discuss the type of language context it can effectively capture.", "Q38": "A customer-support system processes a conversation one message at a time and maintains information about earlier parts of the dialogue. The developers want a neural architecture capable of processing sequential inputs while maintaining a hidden representation. Explain how an RNN can support this application and describe how information can be passed from one time step to the next.", "Q39": "A news classification system processes article text sequentially and uses the hidden state of an RNN to represent information observed so far. When articles become very long, classification performance decreases. Analyze why the sequential representation can become difficult to maintain over long sequences and discuss the implications for the model's learning ability.", "Q40": "A sentiment-analysis application uses an RNN to process customer reviews. Short reviews are classified correctly, but reviews containing several paragraphs often lose important information from the beginning. Analyze the architectural reason for this behavior and explain how the sequence length can influence the effectiveness of recurrent processing.", "Q41": "A financial-news application processes reports in which an important company name may appear near the beginning while its related event is described much later. The development team wants a recurrent architecture capable of retaining useful information for longer periods. Explain how LSTM memory mechanisms can support this requirement.", "Q42": "An IoT monitoring system receives sequential descriptions of machine behavior and needs to remember important events over long sequences. The developers are comparing LSTM and GRU architectures to balance performance and computational cost. Analyze the architectural differences between LSTM and GRU and discuss which factors should influence the choice.", "Q43": "A startup is developing a mobile NLP application where memory usage and inference speed are important constraints. The team must choose between an LSTM and GRU for sequential text processing. Evaluate the two architectures with respect to model complexity, information control and suitability for resource-constrained deployment, and recommend an appropriate choice.", "Q44": "An online discussion platform wants to analyze conversations where earlier user statements can influence the interpretation of later messages. The developers observe that a basic recurrent system forgets some earlier information. Analyze how gated recurrent architectures can improve information retention and explain the importance of selective information updating.", "Q45": "An international news agency wants to automatically translate short news reports between two languages. The number of words in the source sentence may differ from the number of words in the translated sentence. Explain how a Sequence-to-Sequence encoder-decoder architecture can process the source sequence and generate the target sequence.", "Q46": "A customer-support company wants to convert lengthy customer complaints into short summaries. The input and output sequences have different lengths, and the output must preserve the important information from the original complaint. Analyze how an encoder-decoder design can support this transformation and discuss the role of the two components.", "Q47": "A language-learning application converts English questions into another language before presenting them to students. The input and output sentences are not necessarily aligned word-for-word. Explain how the encoder can represent the input sequence and how the decoder can generate the corresponding output sequence.", "Q48": "A company wants to choose between a simple fixed-rule system and a sequence-to-sequence neural architecture for automated email summarization. Evaluate the suitability of the encoder-decoder approach when input emails vary considerably in length and structure, and justify your recommendation based on the nature of sequence transformation.", "Q49": "A legal-document analysis system processes long contracts containing references to clauses introduced many paragraphs earlier. The system needs to focus on the most relevant parts of the document while producing an interpretation. Explain how an attention mechanism can help the model assign greater importance to relevant information instead of treating all available information equally.", "Q50": "An automated translation system sometimes produces incorrect translations because it focuses too strongly on one part of the input sentence. The development team wants to understand how attention weights influence the information used during generation. Analyze the role of attention in selecting relevant information and discuss how attention distributions can affect the resulting output.", "Q51": "An AI document assistant processes reports containing hundreds of words but only a small portion is relevant to the user's question. Explain how an attention mechanism can dynamically focus on different portions of the input and analyze why this can be more effective than relying on a single compressed representation.", "Q52": "A company wants to build an NLP application using a Transformer architecture but has different requirements for document understanding and text generation. Analyze why Transformer implementations may differ depending on whether the system is designed primarily for understanding, generation or both, and discuss how architectural choices should be aligned with the intended application.", "Q53": "A research team is evaluating different Transformer implementations for an enterprise NLP platform. One design prioritizes processing input documents, another focuses on generating responses, while a third combines both capabilities. Evaluate the suitability of these architectural approaches for document classification, text generation and conversational applications.", "Q54": "An organization wants to implement a Transformer-based text-processing system but needs to divide its architecture into clearly defined computational stages. Describe how the major Transformer components can be organized in an implementation pipeline and explain how these components cooperate to transform token representations.", "Q55": "A medical-document assistant receives a sentence containing several technical terms and must determine which input representations are most relevant to a particular query representation. The system calculates compatibility between representations before normalizing the resulting scores. Explain how Scaled Dot-Product Attention can be applied in this situation and discuss why scaling is incorporated into the attention computation.", "Q56": "A Transformer-based financial application produces unstable attention distributions when the dimensionality of its internal representations becomes large. The engineering team suspects that the magnitude of dot-product values is affecting the softmax operation. Analyze why scaling is used in Scaled Dot-Product Attention and explain how it can contribute to more stable computation.", "Q57": "A plagiarism-detection application analyzes a student's long sentence in which the meaning of one word depends strongly on another word located several positions away. The model needs to establish relationships among tokens within the same sequence. Analyze how Self-Attention can model such internal relationships and explain why distance between tokens does not necessarily prevent interaction.", "Q58": "A virtual assistant processes the sentence “The manager approved the project after reviewing the proposal.” The system must determine relationships between different words before generating an answer. Explain how Self-Attention can allow each token representation to incorporate information from other relevant tokens in the same input sequence.", "Q59": "An AI writing assistant needs to identify different types of relationships in a sentence, such as grammatical relationships, semantic relationships and long-distance dependencies. Explain how Multi-Head Attention can provide multiple attention patterns and analyze why using several attention heads may provide richer representations than relying on one attention pattern.", "Q60": "A Transformer-based search system must simultaneously capture relationships related to terminology, sentence structure and contextual meaning. The development team is considering whether a single attention mechanism is sufficient. Evaluate the usefulness of multiple attention heads for this application and justify how different heads could learn complementary relationships.", "Q61": "A Transformer-based application receives two sentences containing almost the same words but arranged in different orders. Since the Transformer processes tokens in parallel, the system needs an additional mechanism to distinguish their positions. Explain how Positional Encoding can provide information about token order and why this information is important for understanding sentence meaning.", "Q62": "A document-analysis system produces similar representations for sentences whose words have been rearranged. The developers discover that the model is not adequately representing token positions. Analyze why token order is important in NLP and explain how positional information can be incorporated into a Transformer-based architecture.", "Q63": "A Transformer-based customer-support model becomes difficult to train as the number of layers increases. The developers observe that the internal representations vary considerably during training. Explain the purpose of Layer Normalization in the Transformer architecture and discuss how normalization can support stable learning.", "Q64": "A deep Transformer used for financial document processing shows unstable training behavior despite having an appropriate optimizer and learning rate. The engineering team investigates the normalization strategy used within the network. Analyze how Layer Normalization can influence the behavior of intermediate representations and contribute to more stable Transformer training.", "Q65": "A news application generates headlines by selecting the highest-probability word at every generation step. The system is fast but sometimes produces repetitive or locally reasonable phrases that result in poor complete headlines. Explain how Greedy Search operates in this setting and analyze why selecting the best immediate option may not always produce the best overall sequence.", "Q66": "An AI email assistant uses greedy decoding to generate responses and frequently produces sentences that begin well but become awkward near the end. Analyze the limitations of making independent locally optimal choices during generation and explain why a broader search strategy may produce better sequences.", "Q67": "An automated subtitle-generation system must select a high-quality sequence of words while keeping generation computationally manageable. Instead of retaining only one candidate sequence, the developers want to maintain several promising alternatives at each generation step. Explain how Beam Search can support this requirement and analyze the trade-off between search quality and computational cost.", "Q68": "A machine translation system generates several possible translations for the same sentence. Increasing the beam size improves some translations but substantially increases computation time. Evaluate how beam size can influence generation quality, search complexity and response time, and recommend how the system should balance these factors.", "Q69": "An online university library contains thousands of research papers. A student searches for “methods for detecting fake news,” but relevant papers may not contain those exact words. Explain how a semantic search engine can identify conceptually related documents and discuss why semantic matching can be more useful than exact keyword matching.", "Q70": "An e-commerce customer searches for “comfortable shoes for long-distance walking,” while product descriptions use terms such as “cushioned footwear” and “walking support.” Analyze how semantic search can connect the user's intent with differently worded product descriptions and explain the advantage of semantic representations.", "Q71": "A news portal wants to replace keyword-only search with semantic search so that users can retrieve articles related to concepts rather than exact phrases. Evaluate the benefits and limitations of semantic search for this application and recommend how it could improve the user experience.", "Q72": "A healthcare startup wants to develop several AI applications including document summarization, question answering and patient-information assistance. Training a separate language model for every task would require substantial data and computational resources. Explain how a foundation model can provide a common starting point for these applications and discuss why pre-training on broad data is useful for downstream NLP tasks.", "Q73": "A media company plans to use one large pre-trained model for article summarization, content classification and conversational assistance. The engineering team wants to understand why a single model can support different tasks. Analyze the characteristics of foundation models that enable reuse across multiple applications and discuss the benefits and challenges of this approach.", "Q74": "A startup has limited computing resources but wants to launch several generative-AI features within a short development cycle. The team is considering building a language model from scratch versus adopting an existing foundation model. Evaluate both approaches with respect to development time, resources, flexibility and application requirements, and recommend an appropriate strategy.", "Q75": "A government organization wants to deploy an LLM for internal document processing and is evaluating an open-source model against a closed-source API-based model. The organization has concerns about customization, deployment control and access to model infrastructure. Analyze the major considerations that should influence this decision and compare the two approaches for the proposed use case.", "Q76": "A startup is developing a coding assistant and is deciding between using an open-source LLM that can be customized and a closed-source model available through an API. Evaluate the two alternatives in terms of customization, infrastructure requirements, development effort and operational control, and justify which approach may be more appropriate.", "Q77": "An educational institution wants to deploy an LLM for students and faculty while maintaining control over how the system is integrated into its existing infrastructure. Analyze how the choice between open-source and closed-source systems could affect deployment flexibility, customization and maintenance requirements.", "Q78": "A financial company wants to introduce generative AI but has strict requirements concerning control over the AI infrastructure and application behavior. The technical team is comparing an externally hosted model with a model that can be deployed and modified internally. Evaluate the trade-offs and recommend an approach based on the stated requirements.", "Q79": "A technology company is evaluating well-known foundation-model families for an internal AI assistant and is considering GPT-based and LLaMA-based approaches. The developers need to understand how model family selection affects application development. Explain the relevance of these model families in the foundation-model landscape and identify factors that should be considered before selecting one for an application.", "Q80": "A research team wants to experiment with modifying an LLM for a specialized NLP task but also wants access to a managed model service for rapid prototyping. Analyze how a LLaMA-oriented open model and a GPT-oriented managed model may lead to different development workflows and discuss the implications for experimentation and deployment.", "Q81": "A general-purpose language model performs well at predicting text but frequently responds in an undesirable format when users provide direct instructions. The development team wants the model to behave more like an instruction-following assistant. Explain the purpose of instruction tuning and discuss how instruction-oriented training can improve the model's usefulness for interactive applications.", "Q82": "An organization wants its LLM to consistently follow instructions such as “summarize this document in five bullet points” or “classify the complaint into one of four categories.” Analyze why a general language model may not reliably follow such task-specific instructions and explain how instruction tuning can improve task adherence.", "Q83": "A company has collected examples of desired user instructions and corresponding high-quality responses. The development team must decide whether to rely solely on prompt engineering or use instruction-tuning techniques. Evaluate the two approaches and justify when instruction tuning would provide greater long-term benefits.", "Q84": "An online newspaper wants an LLM to classify incoming articles as Sports, Business, Technology or Entertainment, but the development team does not want to provide examples with every request. Design a suitable Zero-Shot prompting strategy for this application and explain how the task instructions should be presented to the model.", "Q85": "A customer-service organization receives thousands of support messages and wants an LLM to identify whether each message represents a complaint, information request or technical problem. The developers initially provide only task instructions without examples. Analyze the suitability of Zero-Shot prompting for this problem and discuss factors that could influence its performance.", "Q86": "An insurance company wants an LLM to categorize customer messages into specific internal categories. The categories are difficult to distinguish using only textual instructions, so the developers decide to provide a few representative examples before each task. Explain how Few-Shot prompting can be designed for this application and discuss the role of example selection.", "Q87": "An educational platform wants an LLM to evaluate short student responses according to a specific classification scheme. The developers observe inconsistent results when using only instructions and decide to include carefully selected examples. Analyze how Few-Shot prompting could improve consistency and discuss how poorly chosen examples might negatively affect the output.", "Q88": "A finance application asks an LLM to solve multi-step numerical reasoning problems involving revenue, expenses and percentage changes. Directly requesting the final answer produces occasional mistakes. Explain how a Chain-of-Thought prompting strategy can be used to encourage systematic reasoning and analyze why breaking a complex task into intermediate reasoning steps can be useful.", "Q89": "A tutoring platform wants an LLM to explain the solution process for complex logical questions rather than simply returning the final answer. The developers are considering whether a direct answer prompt or a reasoning-oriented prompt would be more suitable. Evaluate the two approaches and explain when a CoT-style strategy could be beneficial.", "Q90": "A travel assistant must answer a user's question about available destinations by first reasoning about preferences and then obtaining information from an external tool before producing a response. Explain how the ReAct approach can combine reasoning with action/tool interaction in such an application.", "Q91": "An online shopping assistant needs to determine what a customer wants, search available products and then provide a recommendation based on retrieved information. Analyze how a ReAct-style architecture could organize the interaction between reasoning and external actions and explain why this can be useful for tasks requiring information retrieval.", "Q92": "A smart-city assistant receives a question requiring current information that is not reliably available in its internal model knowledge. The system can interact with an external information service before answering. Evaluate why a ReAct-based approach may be more suitable than relying only on direct generation, and discuss the role of action selection in improving the response.", "Q93": "A recruitment platform uses an LLM to analyze job applications and needs the output in a consistent format containing candidate skills, experience, education and matching score. Free-form responses make automatic processing difficult. Design a structured-output approach for this application and explain why enforcing a predefined response format is useful.", "Q94": "A news-analysis company asks an LLM to extract information from articles and store the results automatically in a database. The system fails when the model changes the response format between requests. Analyze how structured-output prompting can reduce this problem and explain the importance of predefined fields and consistent formatting.", "Q95": "A customer-support platform must pass LLM responses directly to downstream software components. The developers are considering free-text generation versus structured responses. Evaluate the advantages and limitations of structured outputs for automated processing and justify when structured generation should be preferred.", "Q96": "A university research laboratory wants to experiment with several pre-trained language models before selecting one for an NLP application. Instead of training models from scratch, the team plans to obtain models from a centralized model repository. Explain how Model Hub integration can support this workflow and describe the major steps involved in selecting and using a suitable pre-trained model.", "Q97": "An AI startup wants to compare several pre-trained models for summarization and text classification before deploying its application. The team needs a systematic process for locating models, understanding their capabilities and integrating a selected model into its development environment. Analyze how a Model Hub can support this process and discuss important considerations when selecting a model.", "Q98": "An online education company has developed an LLM-powered tutor that receives student questions through a web application. The language model is accessed through an inference API rather than running directly on the user's device. Explain the major stages involved in sending a request to the model and returning the generated response to the student.", "Q99": "A customer-support platform uses several AI services, including an LLM inference API, a document-processing service and a monitoring service. The application must coordinate these services to process each customer request and generate the final response. Analyze the role of API orchestration in this architecture and explain how the different services can be coordinated efficiently.", "Q100": "A news organization plans to deploy an LLM application that receives thousands of requests during major breaking-news events. The system uses inference APIs and must coordinate requests, model responses and application services without disrupting the user experience. Evaluate the important considerations involved in designing the LLM inference pipeline and API orchestration strategy, and recommend an appropriate architecture for reliable operation.", "U4-Q1": "A university wants to build a question-answering assistant that responds to students using the latest university regulations, circulars and academic policies. The information changes frequently, so retraining the language model after every update is impractical. The assistant must retrieve relevant policy passages and provide answers that are supported by official sources. Design a Retrieval-Augmented Generation (RAG) architecture for this application. Explain the major stages from document ingestion and indexing to retrieval and response generation, and discuss how the system can reduce unsupported answers.", "U4-Q2": "A legal services organization uses an LLM to answer questions about lengthy legal documents. The system sometimes produces answers that are not supported by the documents, even when relevant information exists in the knowledge base. Analyze how a RAG pipeline can reduce this problem. Explain the roles of document preprocessing, chunking, embedding generation, retrieval and prompt construction. Also discuss how source citations and a fallback response can help when the retrieved evidence is incomplete.", "U4-Q3": "An enterprise receives documents in PDF, DOCX and web-page formats and wants to build a common knowledge base for an internal LLM assistant. Documents contain tables, headings, metadata and duplicated passages. Propose an end-to-end document ingestion pipeline for this application. Explain how text extraction, cleaning, metadata preservation, chunk-size selection and indexing affect the quality of later retrieval. Identify how the team should validate the ingestion process.", "U4-Q4": "A customer-support system retrieves irrelevant passages when users ask questions using vocabulary different from the wording in the knowledge base. For example, a customer may say “my payment did not go through,” while the documentation uses “transaction failure.” Evaluate how embedding models and retrieval configuration can improve relevance. Discuss the importance of domain-specific vocabulary, chunking, similarity measures and representative evaluation queries. Recommend a systematic approach for selecting an embedding model.", "U4-Q5": "A company maintains thousands of technical manuals and needs to retrieve relevant passages quickly for an LLM-powered troubleshooting assistant. The manuals are updated regularly and contain information about product models, dates and component identifiers. Explain how a vector database can support this application. Discuss vector storage, similarity search, metadata filtering and index updates. Analyze why metadata should be retained alongside embeddings rather than storing vectors alone.", "U4-Q6": "An organization is deciding between keyword search and vector similarity search for its internal document assistant. Users sometimes search for exact product codes, while other queries describe a problem in natural language without using the same words as the documentation. Compare keyword-based retrieval and vector-based retrieval for this use case. Discuss their strengths and limitations for exact matching, semantic similarity and specialized terminology. Recommend a retrieval strategy and justify your choice.", "U4-Q7": "A research portal receives queries containing both exact technical identifiers and broader conceptual descriptions. Keyword search misses semantically related documents, while vector search sometimes overlooks exact identifiers and rare product names. Explain how a hybrid retrieval engine can combine lexical and semantic retrieval. Discuss how the results can be merged, ranked or reranked before being supplied to the LLM. Propose an evaluation method for determining whether hybrid retrieval improves the final answers.", "U4-Q8": "An enterprise RAG system retrieves many passages for each query, but several passages are redundant or only weakly relevant. The resulting prompt is long, expensive and sometimes distracts the model from the best evidence. Analyze the causes of this problem and propose improvements involving metadata filters, top-k selection, reranking and duplicate removal. Explain how context selection can affect latency, cost and answer quality. Describe how retrieval performance should be measured.", "U4-Q9": "A manufacturing company wants to connect information about machines, components, faults, maintenance procedures and suppliers. Many questions require following relationships across several documents, such as finding which components are associated with a recurring fault and which maintenance procedure addresses it. Explain the basic idea of GraphRAG and how graph-structured relationships can complement conventional document retrieval. Outline the major steps for creating and using a knowledge graph. Discuss the benefits and implementation challenges of this approach.", "U4-Q10": "A healthcare research team needs to answer questions involving relationships across several reports, organizations and biomedical concepts. A conventional vector-based RAG system retrieves passages that appear individually relevant but may not reveal how the entities are connected. Evaluate when GraphRAG may be more useful than conventional RAG. Explain how entities and relationships can support multi-hop questions and broader contextual summaries. Discuss the additional complexity of graph construction, updating and evaluation.", "U4-Q11": "A financial organization is building a RAG assistant for confidential internal reports. The assistant must provide useful answers while minimizing unsupported claims and making it possible for staff to verify the evidence. Design an end-to-end RAG workflow that includes document permissions, retrieval, source attribution and answer validation. Explain what the system should do when no relevant evidence is found or when retrieved passages conflict. Discuss how access control and audit logging contribute to a reliable deployment.", "U4-Q12": "A company notices that its RAG assistant performs well on simple factual questions but poorly on questions requiring information from multiple documents. The team is unsure whether the problem originates in ingestion, chunking, embeddings, retrieval or generation. Analyze possible causes across the entire pipeline. Propose a staged diagnostic and evaluation plan that tests retrieval quality separately from answer quality. Explain how the results can guide targeted improvements rather than changing the whole system at once.", "U4-Q13": "A company wants to adapt a pre-trained LLM to classify customer-support messages using its own labelled examples. Training all model parameters would require substantial computing resources and time. Explain the purpose of fine-tuning and outline a suitable workflow for this task. Include dataset preparation, training and validation, model selection and testing on unseen messages. Discuss how the company should determine whether fine-tuning provides an improvement over prompting a general model.", "U4-Q14": "An organization wants to specialize a pre-trained language model for technical support but needs to keep training costs manageable. The team is comparing full fine-tuning with parameter-efficient fine-tuning (PEFT). Explain the difference between updating all model parameters and updating only a small subset of parameters or additional components. Compare the approaches in terms of memory, training time, storage and flexibility. Recommend an approach for the stated resource constraints and explain what performance checks are still required.", "U4-Q15": "A team is comparing adapters, IA³ and Compacter to adapt an LLM for a domain-specific text classification task. The team wants to reduce the number of trainable parameters while retaining useful capabilities of the base model. Explain the general idea of parameter-efficient adaptation and describe how these methods differ at a high level. Identify factors that should influence the selection, including implementation support, memory, task performance and ease of maintaining multiple adaptations. Propose a fair experimental comparison.", "U4-Q16": "A company needs to maintain one base language model while supporting several business units, each with different terminology and response requirements. Maintaining a separate fully fine-tuned model for every unit would increase storage and deployment complexity. Explain how adapter-based fine-tuning can support task-specific adaptation. Discuss how adapters can be trained, selected and managed alongside a shared base model. Analyze the operational advantages and limitations of this approach.", "U4-Q17": "A team wants to fine-tune a large model on a GPU with limited memory and is considering QLoRA. The team needs to understand how this method differs from conventional full-parameter fine-tuning. Explain the core idea of QLoRA and how low-bit quantization and low-rank adaptation can be combined during training. Discuss why the base model's memory footprint can be reduced and identify the main configuration and evaluation considerations. Explain how the adapted model should be tested before deployment.", "U4-Q18": "An AI team observes that a model trained with a parameter-efficient method uses less GPU memory than its full fine-tuning baseline. However, the team must determine whether the reduced resource use comes with an unacceptable loss of task quality. Analyze the trade-offs involved in PEFT or QLoRA, including task performance, training cost, memory use and deployment requirements. Design an experiment comparing the adapted model with a full fine-tuning baseline where feasible. Explain which measurements should be reported to support the final decision.", "U4-Q19": "A mobile AI application must reduce the memory footprint of a language model so that it can run on resource-constrained hardware. The original model is too large for the target device, and inference speed is also important. Explain quantization and discuss how reducing numerical precision can affect model size, memory bandwidth and inference speed. Analyze the potential effect on response quality and the importance of hardware support. Recommend a validation procedure before releasing the compressed model.", "U4-Q20": "An organization is deciding between keeping a model at its original numerical precision and deploying a quantized version. The quantized model is cheaper to host, but the organization is concerned about accuracy and stability on its business tasks. Evaluate the trade-offs among memory consumption, throughput, latency and output quality. Describe how representative test prompts and task-specific metrics can be used to compare both versions. Recommend how the team should choose an acceptable quality-performance threshold.", "U4-Q21": "A generative-AI service has a strict memory budget and must respond quickly to user requests. The engineering team is considering quantization and other model-compression techniques but wants to avoid introducing deployment problems. Explain how model compression can help meet memory and performance requirements. Discuss possible compatibility issues, numerical degradation and changes in output behavior. Propose a testing plan that checks quality, latency, throughput and resource consumption under realistic workloads.", "U4-Q22": "A university deploys an LLM assistant for thousands of students. During examination periods, the number of requests rises sharply and response times become inconsistent. Explain the main components of an LLM serving architecture, from receiving requests to returning generated responses. Propose measures for handling changing request loads, including queue management, scaling and resource monitoring. Discuss how the university should monitor service quality and availability during peak periods.", "U4-Q23": "An enterprise application uses a large language model but experiences high inference latency and GPU memory utilization. Users report that answers take too long, especially for long prompts and concurrent requests. Analyze the production-level factors that may influence serving efficiency. Recommend suitable optimization and monitoring practices, and explain how to identify whether the bottleneck is caused by model computation, memory, request volume or application overhead. Describe the measurements needed to verify an improvement.", "U4-Q24": "A company must choose between hosting an LLM on its own infrastructure and using a managed inference service. The application processes internal business information and has variable usage throughout the week. Compare the options in terms of operational control, scalability, cost, data governance, maintenance and latency. Explain which requirements should be assessed before making the decision. Recommend an approach for a clearly stated enterprise scenario and justify the trade-offs.", "U4-Q25": "A customer-facing LLM application must serve many concurrent requests without exceeding its infrastructure budget. The development team is considering batching, request scheduling and resource allocation. Explain how these techniques can contribute to efficient LLM serving. Discuss the possible trade-off between throughput and the latency experienced by an individual user. Propose monitoring measures and safeguards for handling overload without silently losing requests or returning incomplete responses.", "U4-Q26": "A deployed LLM application becomes slower as prompt length and the number of simultaneous users increase. The team needs to understand why long inputs and concurrency affect serving performance. Analyze the relationship between context length, memory demand and inference latency at a high level. Recommend a practical serving strategy that may include context management, workload limits, batching or scaling. Explain how to benchmark the strategy under realistic traffic conditions.", "U4-Q27": "An organization updates its model, quantization settings and serving configuration but has no consistent benchmark process. The team needs evidence that the new version is both faster and sufficiently accurate before production release. Design an evaluation plan using representative prompts and workloads. Include response quality, latency, throughput, error rates and resource utilization in the comparison. Explain how results should be documented and used as a release decision criterion.", "U5-Q28": "A university wants an AI assistant that can interpret a student's request, check academic regulations, retrieve relevant forms and guide the student through the next steps. The assistant must handle requests that require several actions rather than generating a single response. Explain the concept of Agentic AI and describe how an autonomous agent can plan, select actions, use tools and evaluate results. Design a high-level workflow and identify where human confirmation may be needed.", "U5-Q29": "An IT help-desk agent must diagnose a reported problem, consult troubleshooting documentation, run approved checks and recommend a solution. The agent should revise its plan when a check reveals new information. Design an agent workflow for this task and identify the roles of goals, planning, tools, observations and feedback. Explain how the agent can decide whether to continue, ask the user for clarification or escalate the case to a human technician.", "U5-Q30": "A business chatbot currently generates a response immediately from the user's prompt, but some tasks require several actions, external information and verification. The organization is considering replacing the chatbot with an agentic system. Compare a conventional prompt-response LLM application with an agentic system. Discuss the benefits, added complexity and risks associated with autonomy. Recommend when the extra planning and tool use would be justified.", "U5-Q31": "An autonomous agent can access email, calendars and internal documents. A poorly designed agent may perform unintended actions, access irrelevant information or make changes without user approval. Analyze the key design controls needed to keep its actions within assigned objectives and permissions. Discuss least-privilege access, confirmation for consequential actions, action logs and stopping conditions. Explain how the system should recover when a tool fails or an action produces an unexpected result.", "U5-Q32": "A travel-planning agent must gather destination information, compare transport options, organize an itinerary and present a recommendation. Some information may be missing or may change during the task. Explain how planning, tool use, observation and iterative refinement can be coordinated in an autonomous-agent workflow. Describe how the agent should handle conflicting results or unavailable information. Identify the checks required before it presents a final recommendation or performs a booking-related action.", "U5-Q33": "A research organization wants separate AI agents to search literature, summarize findings, verify references and prepare a final report. Each role requires different instructions and may produce intermediate results for the next role. Design a multi-agent architecture for this workflow. Explain how responsibilities, communication and coordination can be organized. Discuss how the system should handle missing references, contradictory findings or failure of one agent.", "U5-Q34": "An enterprise workflow uses a planner agent, a retrieval agent, an analysis agent and a reviewer agent. The system must pass intermediate results between agents and decide whether the final response is ready. Analyze how orchestration can coordinate these agents and manage shared state. Explain how task dependencies, handoffs, error handling and review criteria should be designed. Propose a stopping rule that prevents unnecessary repeated work.", "U5-Q35": "A multi-agent system repeatedly sends the same task between agents and consumes excessive tokens. Some agents produce overlapping results, while others wait for information that never arrives. Identify possible causes of orchestration inefficiency. Propose controls involving task decomposition, role definition, shared state, stopping criteria, timeouts and execution limits. Explain how the organization can measure whether the revised workflow reduces cost without lowering output quality.", "U5-Q36": "A company is deciding between one agent with several tools and a multi-agent system with specialized roles. The proposed task involves collecting information, analyzing it and reviewing a final response. Compare both designs in terms of complexity, coordination overhead, reliability, maintainability and observability. Identify the conditions under which specialization into multiple agents is useful. Recommend an architecture for the described task and justify the decision.", "U5-Q37": "A multi-agent customer-support system includes an agent that can issue refunds. The organization wants the system to handle routine cases automatically but prevent unauthorized or incorrect financial actions. Explain how approval steps, role-based permissions, audit logs and human oversight should be incorporated. Discuss how agents should verify policy requirements and customer eligibility before taking action. Propose controls for detecting, stopping and reviewing incorrect actions.", "U5-Q38": "An agricultural advisory application receives a crop photograph together with a farmer's written description of symptoms. The system must use both the visual evidence and the text to provide a relevant response. Explain how a Vision-Language Model (VLM) can process visual and textual information together. Outline a high-level pipeline from image and text input to answer generation. Discuss how the system should communicate uncertainty when the evidence is insufficient for a confident conclusion.", "U5-Q39": "A manufacturing inspection system must analyze images of equipment and text from maintenance logs. The system should connect visible signs of damage with relevant historical descriptions. Describe how a multimodal Transformer can represent and combine information from different modalities. Explain the importance of aligning visual and textual features and relating them through cross-modal interactions. Identify challenges involving image quality, inconsistent descriptions and limited labelled data.", "U5-Q40": "A university wants an assistant that can answer questions about diagrams embedded in lecture notes. Students may ask about labels, arrows, tables and relationships shown in an image. Evaluate how a VLM-based approach differs from a text-only LLM for this application. Explain the likely processing stages and identify challenges involving image resolution, layout interpretation and grounding. Propose a method for testing whether answers accurately reflect the diagram rather than relying on assumptions.", "U5-Q41": "A safety-monitoring application combines camera images with written incident reports. The system must classify incidents and provide evidence supporting its assessment. Design a high-level multimodal processing pipeline and explain how visual features, text representations and cross-modal interactions can contribute to the final prediction. Discuss how the system should handle disagreement between image evidence and written reports. Identify appropriate evaluation and human-review steps for high-impact cases.", "U5-Q42": "A team is comparing a text-only LLM and a multimodal Transformer for an application that accepts images and natural-language questions. The team must consider functionality as well as deployment costs. Compare the approaches in terms of input requirements, processing capabilities, resource needs and likely limitations. Explain what additional data and testing may be required for the multimodal approach. Recommend a model type based on the application's requirements and justify the trade-offs.", "U5-Q43": "An AI assistant gives confident descriptions of objects that are unclear or absent from an uploaded image. Users may rely on these descriptions when making decisions. Analyze the risks of multimodal hallucination and explain why visual input does not guarantee factual output. Propose evaluation, uncertainty-handling, grounding and user-feedback mechanisms to improve reliability. Discuss when the assistant should abstain or request a clearer image.", "U5-Q44": "A legal assistant must answer questions using contracts that contain hundreds of pages. Sending the full collection of documents for every query can increase processing costs and may still cause important information to be overlooked. Explain the challenges of long-context processing. Propose a strategy for selecting, organizing and supplying relevant information to the model. Discuss how retrieval, chunking, summarization and source references can support accurate answers.", "U5-Q45": "An LLM application performs well with short prompts but misses important details when the conversation or document becomes very long. The team suspects that the context is crowded with irrelevant information or that key facts are difficult to locate. Analyze possible context-management issues. Discuss methods such as summarization, retrieval, prioritization and context-window budgeting. Explain how the team can evaluate whether these changes improve recall, relevance and response quality.", "U5-Q46": "A company wants to maintain a long-running conversation with an AI assistant without sending the entire history on every request. The assistant must retain important preferences and decisions while avoiding unnecessary historical details. Design a context-management strategy and compare retaining full history, storing summaries and retrieving selected past information. Discuss the risks of outdated or inaccurate summaries. Explain how the system should update and verify stored context.", "U5-Q47": "An organization is choosing between a model with a large context window and a retrieval-based approach for processing a large knowledge collection. The organization needs reliable answers while controlling latency and cost. Compare the approaches in terms of information coverage, relevance, processing cost, maintainability and the possibility of missing important details. Explain why a larger context window does not automatically guarantee better answers. Recommend an approach for the stated application and justify it.", "U5-Q48": "A university plans to deploy an LLM tutor and wants to evaluate factual correctness, relevance, instruction following and clarity before release. The system will be used across different subjects and by students with varied levels of knowledge. Design a comprehensive evaluation methodology that combines representative test cases, measurable criteria and human assessment. Explain how the test set should be prepared and how failures should be categorized. Discuss why evaluation should continue after deployment.", "U5-Q49": "A customer-support LLM receives high user-satisfaction ratings but occasionally provides unsupported information. The organization needs a more complete understanding of model quality than a single satisfaction score can provide. Explain why one evaluation metric is insufficient. Propose a multi-dimensional evaluation plan covering answer quality, factual grounding, safety, robustness and consistency. Describe how automated metrics and human review can complement one another.", "U5-Q50": "A company needs to compare two LLMs for an internal summarization task. The summaries must preserve key facts, avoid unsupported additions and remain concise. Describe how to construct a representative test set and define evaluation criteria. Explain how outputs should be compared fairly when generation can vary between runs. Propose a reporting method that combines quantitative measurements with qualitative error analysis.", "U5-Q51": "A small organization must deploy an AI assistant on local hardware with limited memory and computing capacity. It is considering a Small Language Model (SLM) instead of a larger LLM. Evaluate the suitability of SLMs for this scenario, considering latency, resource needs, task performance, privacy and maintenance. Explain how the organization should test whether the smaller model meets its quality requirements. Identify cases where escalation to a larger model may still be necessary.", "U5-Q52": "An application requires fast, low-cost classification of routine support requests, while complex cases can be escalated to a larger model. The organization wants to reduce operational cost without compromising important decisions. Design a model-selection or routing strategy that uses an SLM where appropriate and a larger LLM when necessary. Explain how confidence thresholds, task categories and fallback rules can be applied. Discuss how the routing system should be evaluated for both cost and error rates.", "U5-Q53": "A team claims that a smaller model is always preferable because it is cheaper to operate. However, incorrect outputs may create additional review work or lead to poor user decisions. Critically evaluate this claim by considering task complexity, accuracy, latency, deployment constraints, energy use and the cost of errors. Explain how a controlled comparison between SLMs and larger LLMs should be conducted. Recommend a decision framework based on measured requirements rather than model size alone.", "U5-Q54": "An organization wants to use generative AI to assist with recruitment decisions. The system may summarize applications and identify candidate qualifications, but biased or inaccurate outputs could affect applicants. Identify key Responsible AI concerns and propose safeguards for fairness, transparency, privacy, accountability and meaningful human oversight. Explain how the organization should test for disparate errors and communicate the system's role to decision-makers. Discuss why final decisions should not rely blindly on generated recommendations.", "U5-Q55": "A public-facing chatbot generates harmful or discriminatory responses for some user prompts. The organization must address both known failure cases and new risks that may emerge after deployment. Develop a safety-focused evaluation and mitigation plan that includes adversarial testing, policy controls, monitoring, incident handling and ongoing review. Explain how harmful outputs should be documented and investigated. Discuss how model updates should be checked before being released to users.", "U5-Q56": "An enterprise assistant retrieves confidential documents and may expose them to unauthorized users. The system connects user accounts, a document index, an LLM and application logs. Analyze the security risks across authentication, retrieval permissions, prompt construction, generated responses and logging. Recommend controls such as least-privilege access, permission-aware retrieval, data minimization and audit trails. Explain how the organization should test that one user's query cannot reveal another user's restricted information.", "U5-Q57": "A user embeds malicious instructions in a document that is retrieved by a RAG system, attempting to make the assistant ignore its original task or disclose confidential information. Explain the risk of prompt injection in knowledge-augmented and tool-using systems. Propose layered defenses involving trusted instruction separation, input and retrieval checks, tool permissions and output validation. Discuss why retrieved documents should be treated as data rather than automatically trusted instructions. Describe how the system should be tested against such attacks.", "U5-Q58": "An organization plans to introduce generative AI into several business processes but lacks clear rules for data handling, approval and accountability. Different teams are choosing models and storing information without a common risk assessment process. Propose an AI governance framework that defines responsibilities, acceptable use, risk assessment, auditability and incident response. Explain how model selection, data access, human review and monitoring should be governed. Discuss how the framework can be reviewed as applications and risks change.", "U5-Q59": "A company wants to claim that its generative-AI system is trustworthy before making it available to customers. The system will process user information and produce answers that may influence business decisions. Evaluate what evidence should be collected regarding reliability, safety, security, privacy, fairness, transparency and human oversight. Explain how testing results, known limitations and incident-response procedures should be documented. Recommend criteria for deciding whether the system is ready for deployment.", "U5-Q60": "A multimodal agent can interpret images, retrieve internal information and initiate actions through tools. A failure could arise from an incorrect image interpretation, unauthorized retrieval or an unsafe tool action. Assess the combined safety and security risks of this system. Recommend a governance approach that includes least-privilege access, validation, monitoring, human approval and adversarial testing. Explain how incidents should be logged, investigated and used to improve the system."};
+
+// Inject the full question text into each card, matched by its qid.
+document.querySelectorAll('.card').forEach(card => {
+  const id = card.querySelector('.qid')?.textContent.trim();
+  const full = QDATA[id];
+  if(!full) return;
+  const p = card.querySelector('p');            // the line holding the qid + short label
+  const div = document.createElement('div');
+  div.className = 'qtext';
+  div.innerHTML = '<b>Q.</b> ' + full.replace(/[<>]/g, s => s==='<'?'&lt;':'&gt;');
+  p.insertAdjacentElement('afterend', div);     // full question sits right under the label
+});
+
+// Theme toggle: Auto (OS) → Light → Dark, remembered in localStorage.
+const tbtn = document.getElementById('theme');
+const modes = [['','🌓 Theme: Auto'], ['light','☀️ Theme: Light'], ['dark','🌙 Theme: Dark']];
+let ti = modes.findIndex(m => m[0] === (localStorage.getItem('theme')||''));
+if(ti < 0) ti = 0;
+function applyTheme(){
+  const [val,label] = modes[ti];
+  if(val) document.documentElement.setAttribute('data-theme', val);
+  else document.documentElement.removeAttribute('data-theme');
+  tbtn.textContent = label; localStorage.setItem('theme', val);
+}
+applyTheme();
+tbtn.addEventListener('click', () => { ti = (ti+1)%modes.length; applyTheme(); });
+
+// Tiny search filter: hide question cards that don't match; keep topic open if it has a match.
+const q = document.getElementById('q');
+const cards = [...document.querySelectorAll('.card')];
+const topics = [...document.querySelectorAll('details.topic')];
+q.addEventListener('input', () => {
+  const t = q.value.trim().toLowerCase();
+  if(!t){ cards.forEach(c=>c.classList.remove('hidden')); topics.forEach(d=>{d.open=false; d.classList.remove('hidden');}); document.querySelector('details.topic').open=true; return; }
+  topics.forEach(d=>{
+    let any=false;
+    d.querySelectorAll('.card').forEach(c=>{
+      const hit = c.textContent.toLowerCase().includes(t);
+      c.classList.toggle('hidden', !hit); if(hit) any=true;
+    });
+    // also match on topic title
+    const titleHit = d.querySelector('summary').textContent.toLowerCase().includes(t);
+    if(titleHit){ d.querySelectorAll('.card').forEach(c=>c.classList.remove('hidden')); any=true; }
+    d.classList.toggle('hidden', !any); d.open = any;
+  });
+});
+</script>
+</body>
+</html>
