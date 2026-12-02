@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+
+# Installed agent skills (should not ship with the site)
+.agents/
+.claude/
+skills-lock.json
+
+# Source docs & scratch (keep only index.html in this Pages repo)
+*.docx
+*.tmp
